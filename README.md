@@ -1,12 +1,12 @@
 <div align="center">
 
   <!-- TOP ANIMATED BANNER -->
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=10B981&height=220&section=header&text=Muhamad%20Yusup%20Permana&fontSize=42&fontColor=ffffff&animation=twinkling&fontAlignY=40&desc=IT%20Specialist%20%7C%20System%20Analyst%20%7C%20MySQL%20Query%20Optimization%20Expert&descAlignY=67&descScale=18" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=10B981&height=200&section=header&text=Muhamad%20Yusup%20Permana&fontSize=38&fontColor=ffffff&animation=twinkling&fontAlignY=40&desc=IT%20Specialist%20%7C%20System%20Analyst%20%7C%20MySQL%20Optimization&descAlignY=67&descScale=16" width="100%" />
 
-  <!-- TYPING SVG SUBTITLE -->
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=1000&color=10B981&center=true&vCenter=true&width=700&height=50&lines=%E2%9A%A1+Implementor+%26+Analis+Projek+SIMAKDA%2C+SIMBAKDA%2C+SIMBLUD%2C+SIAPBOS;%F0%9F%8F%9B%EF%B8%8F+Kabupaten+Sinjai%2C+Jeneponto+%26+Enrekang;%F0%9F%97%84%EF%B8%8F+Expert+Database+MySQL+%26+Query+Optimization;%F0%9F%93%8A+Integrasi+SIPD%2C+Akuntansi+Pemda+%26+Audit+BPK" alt="Typing SVG" />
-  </a>
+  <br/>
+
+  <!-- RESPONSIVE TYPING SVG -->
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=16&pause=1000&color=10B981&center=true&vCenter=true&width=500&height=40&lines=%E2%9A%A1+Analis+Projek+SIMAKDA%2C+SIMBAKDA%2C+SIMBLUD%2C+SIAPBOS;%F0%9F%8F%9B%EF%B8%8F+Kabupaten+Sinjai%2C+Jeneponto+%26+Enrekang;%F0%9F%97%84%EF%B8%8F+Expert+Database+MySQL+%26+Query+Optimization;%F0%9F%93%8A+Integrasi+SIPD%2C+Akuntansi+Pemda+%26+Audit+BPK" width="100%" alt="Typing SVG" />
 
   <br/><br/>
 
@@ -86,7 +86,7 @@
 <br/>
 
 - 🛠️ **Problem Solving & Bug Resolution**: Berkoordinasi aktif dengan tim pengembang software untuk mengidentifikasi, mendiagnosis, dan menyelesaikan bug pada sistem SIMAKDA, SIMBAKDA, SIMBLUD, dan SIAPBOS.
-- 📐 **Flow & Regulation Alignment**: Menyusun arsitektur alur aplikasi yang terintegrasi dengan SIPD (Sistem Informasi Pemerintah Daerah) di Kabupaten Sinjai, Jeneponto, dan Enrekang.
+- 📐 **Flow & Regulation Alignment**: Menyusun arsitektur alur aplikasi yang terintegrasi dengan SIPD di Kabupaten Sinjai, Jeneponto, dan Enrekang.
 - 🔍 **BPK Audit Defense**: Menyusun dataset, rekonsiliasi data aset dan keuangan secara akurat untuk pemeriksaan Badan Pemeriksa Keuangan (BPK).
 
 </details>
@@ -101,17 +101,6 @@
 - 📊 **Financial Ledger Maintenance**: Memelihara pencatatan laporan keuangan daerah serta menjamin kepatuhan terhadap standar akuntansi pemerintah daerah.
 
 </details>
-
----
-
-### 📊 GitHub Activity & Statistics
-
-<div align="center">
-
-  <img height="180em" src="https://github-readme-stats.vercel.app/api?username=yusuppermana&show_icons=true&theme=emerald&hide_border=true&title_color=10B981&icon_color=10B981&bg_color=0D1117" />
-  <img height="180em" src="https://github-readme-streak-stats.herokuapp.com/?user=yusuppermana&theme=emerald&hide_border=true&background=0D1117&ring=10B981&fire=10B981" />
-
-</div>
 
 ---
 
