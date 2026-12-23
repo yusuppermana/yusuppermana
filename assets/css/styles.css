@@ -2359,12 +2359,12 @@ body.letter-preview-mode .letter-print-sheet {
   background: #ffffff;
   color: #111827;
   font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-  padding: 18mm 20mm;
+  padding: 13mm 17mm;
   min-height: 292mm;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
   border-radius: 4px;
-  font-size: 10pt;
-  line-height: 1.58;
+  font-size: 9.5pt;
+  line-height: 1.48;
 }
 
 @media (max-width: 720px) {
@@ -2376,31 +2376,31 @@ body.letter-preview-mode .letter-print-sheet {
 
 .letter-a4 .ltr-date {
   text-align: right;
-  margin-bottom: 6mm;
+  margin-bottom: 4mm;
   color: #334155;
 }
 
 .letter-a4 .ltr-subject {
-  margin-bottom: 6mm;
+  margin-bottom: 4mm;
 }
 
 .letter-a4 .ltr-to {
-  margin-bottom: 6mm;
+  margin-bottom: 4mm;
 }
 
 .letter-a4 p {
-  margin-bottom: 3.6mm;
+  margin-bottom: 2.8mm;
   text-align: justify;
 }
 
 .letter-a4 .ltr-bio-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 2.5mm 0 4.5mm;
+  margin: 1.8mm 0 3.2mm;
 }
 
 .letter-a4 .ltr-bio-table td {
-  padding: 0.9mm 0;
+  padding: 0.65mm 0;
   vertical-align: top;
 }
 
@@ -2416,22 +2416,23 @@ body.letter-preview-mode .letter-print-sheet {
 .letter-a4 .ltr-attach-list {
   list-style: decimal;
   padding-left: 5.5mm;
-  margin: 1.5mm 0 4.5mm;
+  margin: 1mm 0 3.2mm;
 }
 
 .letter-a4 .ltr-attach-list li {
-  margin-bottom: 0.9mm;
+  margin-bottom: 0.6mm;
 }
 
 .letter-a4 .ltr-sign {
-  margin-top: 9mm;
+  margin-top: 6mm;
   margin-left: auto;
   width: 62mm;
   text-align: left;
+  break-inside: avoid;
 }
 
 .letter-a4 .ltr-sign-name {
-  margin-top: 18mm;
+  margin-top: 14mm;
   font-weight: 700;
   text-decoration: underline;
 }
@@ -2453,13 +2454,17 @@ body.letter-preview-mode .letter-print-sheet {
     width: 210mm !important;
     max-width: none !important;
     margin: 0 !important;
+    height: auto !important;
   }
 
   body.letter-preview-mode .letter-a4 {
     box-shadow: none !important;
     border-radius: 0 !important;
-    min-height: 292mm !important;
-    padding: 18mm 20mm !important;
+    min-height: auto !important;
+    height: auto !important;
+    max-height: 288mm !important;
+    overflow: hidden !important;
+    padding: 13mm 17mm !important;
   }
 
   body:not(.letter-preview-mode) .letter-print-sheet {
