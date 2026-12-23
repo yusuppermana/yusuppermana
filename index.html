@@ -53,6 +53,9 @@
         </nav>
 
         <div class="nav-actions">
+          <button type="button" class="icon-btn" id="open-private-hub" title="Ruang Pribadi: Berkas Google Drive &amp; Surat Lamaran" aria-label="Buka Ruang Pribadi">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
           <button type="button" class="icon-btn" id="lang-toggle" title="Ganti Bahasa / Switch Language" aria-label="Switch Language">
             ID
           </button>
@@ -81,7 +84,7 @@
       <a href="#contact" class="nav-link" data-i18n="navContact">Kontak</a>
       <div class="mobile-drawer-actions">
         <button type="button" class="btn btn-cv" id="mobile-cv-preview" data-i18n="btnPrintMode">Mode Cetak CV</button>
-        <a href="https://wa.me/6281271488583" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp</a>
+        <button type="button" class="btn btn-secondary" id="mobile-private-hub">Ruang Berkas (PIN)</button>
       </div>
     </nav>
 
@@ -719,6 +722,7 @@
               <div class="contact-actions" style="flex-direction:column;">
                 <button type="button" class="btn btn-cv" id="footer-cv-classic" style="width:100%;" data-i18n="btnOpenClassic">Mode Cetak CV — Versi 1 (Sidebar 1 Hal)</button>
                 <button type="button" class="btn btn-secondary" id="footer-cv-ats" style="width:100%;" data-i18n="btnOpenAts">Mode Cetak CV — Versi 2 (Eksekutif ATS 2 Hal)</button>
+                <button type="button" class="btn btn-secondary" id="footer-private-hub" style="width:100%;">🔒 Ruang Berkas &amp; Surat Lamaran (PIN)</button>
               </div>
             </div>
           </div>
@@ -729,7 +733,10 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>&copy; <span id="year-now">2026</span> Muhamad Yusup Permana</span>
-        <span>GitHub Pages · <a href="https://yusuppermana.github.io/yusuppermana/" style="color:var(--accent-primary);">yusuppermana.github.io/yusuppermana</a></span>
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <button type="button" id="site-footer-hub" style="font-size:0.82rem; color:var(--text-secondary); text-decoration:underline;">Ruang Pribadi (PIN)</button>
+          <span>GitHub Pages · <a href="https://yusuppermana.github.io/yusuppermana/" style="color:var(--accent-primary);">yusuppermana.github.io/yusuppermana</a></span>
+        </div>
       </div>
     </footer>
   </div>
@@ -1057,6 +1064,173 @@
       </div>
     </div>
   </div>
+
+  <!-- =====================================================================
+       RUANG PRIBADI (PIN LOCK + GOOGLE DRIVE VAULT + SURAT LAMARAN KERJA)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="private-hub-modal" role="dialog" aria-modal="true" aria-labelledby="hub-modal-title">
+    <div class="modal-dialog modal-dialog-wide">
+      <div class="modal-header">
+        <div>
+          <span class="project-code">PRIVATE CAREER HUB</span>
+          <h3 id="hub-modal-title" style="font-size:1.3rem; font-weight:800; margin-top:0.45rem;">Ruang Berkas Pribadi &amp; Surat Lamaran Kerja</h3>
+          <p style="font-size:0.82rem; color:var(--text-secondary);">Akses cepat berkas Google Drive pribadi (Restricted) dan pembuat surat lamaran kerja siap cetak A4.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <button type="button" class="btn btn-secondary" id="hub-lock-btn" style="display:none; padding:0.45rem 0.75rem; font-size:0.78rem;">Kunci</button>
+          <button type="button" class="icon-btn" id="hub-close-btn" aria-label="Tutup Ruang Pribadi">✕</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: PIN SCREEN -->
+      <div id="hub-pin-view" class="hub-pin-box">
+        <div class="hub-lock-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h4 id="hub-pin-heading" style="font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;">Masukkan PIN Ruang Pribadi</h4>
+        <p id="hub-pin-desc" style="font-size:0.85rem; color:var(--text-secondary); max-width:440px; margin:0 auto 1.15rem;">
+          Folder berkas asli Anda tetap aman di Google Drive pribadi (Restricted). Masukkan PIN untuk membuka panel tautan berkas &amp; pembuat surat lamaran.
+        </p>
+        <form id="hub-pin-form" class="hub-pin-form">
+          <input type="password" id="hub-pin-input" class="hub-input" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN (default: 1906)" required>
+          <button type="submit" class="btn btn-primary" id="hub-pin-submit">Buka</button>
+        </form>
+        <p id="hub-pin-error" class="hub-error-text" style="display:none;"></p>
+        <p class="hub-hint-text">
+          PIN bawaan: <code>1906</code> — setelah masuk Anda dapat mengganti PIN, menambah link Google Drive pribadi, dan menyimpannya (tersimpan di browser perangkat ini).
+        </p>
+      </div>
+
+      <!-- STEP 2: UNLOCKED DASHBOARD -->
+      <div id="hub-unlocked-view" style="display:none;">
+        <div class="hub-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-hub-tab="docs">1. Berkas Google Drive</button>
+          <button type="button" class="tab-btn" data-hub-tab="letter">2. Pembuat Surat Lamaran</button>
+          <button type="button" class="tab-btn" data-hub-tab="settings">3. Pengaturan PIN &amp; Cadangan</button>
+        </div>
+
+        <!-- TAB 1: GOOGLE DRIVE DOCUMENTS -->
+        <div class="hub-panel active" id="hub-panel-docs">
+          <div class="hub-notice">
+            <strong>Keamanan Aktif (Google Drive Restricted):</strong> Simpan file asli Ijazah, Transkrip, dan Paklaring di Google Drive Anda dengan akses <em>"Restricted / Hanya Anda"</em>, lalu tempel link Google Drive-nya di sini agar mudah dibuka &amp; diunduh saat Anda login Google.
+          </div>
+
+          <div class="hub-doc-list" id="hub-doc-list"></div>
+
+          <form id="hub-add-doc-form" class="hub-add-form">
+            <h4 style="font-size:0.9rem; font-weight:700; margin-bottom:0.65rem;">Tambah / Perbarui Tautan Berkas Google Drive</h4>
+            <div class="hub-form-grid">
+              <input type="text" id="doc-title-input" class="hub-input" placeholder="Nama Berkas (mis. Ijazah D3 UIKA)" required>
+              <select id="doc-category-input" class="hub-input">
+                <option value="Ijazah &amp; Transkrip">Ijazah &amp; Transkrip</option>
+                <option value="Paklaring">Paklaring / Surat Pengalaman</option>
+                <option value="Sertifikat">Sertifikat / Pendukung</option>
+                <option value="Lainnya">Berkas Lainnya</option>
+              </select>
+            </div>
+            <div class="hub-form-grid" style="margin-top:0.55rem;">
+              <input type="url" id="doc-url-input" class="hub-input" placeholder="https://drive.google.com/file/d/..." required>
+              <button type="submit" class="btn btn-primary">+ Simpan Tautan</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 2: COVER LETTER GENERATOR -->
+        <div class="hub-panel" id="hub-panel-letter">
+          <form id="letter-form" class="hub-letter-form">
+            <div class="hub-form-grid">
+              <div>
+                <label class="hub-label" for="ltr-company">Perusahaan / Instansi Tujuan</label>
+                <input type="text" id="ltr-company" class="hub-input" placeholder="Contoh: PT. Teknologi Nusantara / Pemda Kab. Bogor" value="PT. / Instansi Tujuan">
+              </div>
+              <div>
+                <label class="hub-label" for="ltr-position">Posisi yang Dilamar</label>
+                <input type="text" id="ltr-position" class="hub-input" placeholder="Contoh: IT Specialist / System Analyst" value="IT Specialist &amp; System Analyst">
+              </div>
+            </div>
+
+            <div class="hub-form-grid" style="margin-top:0.65rem;">
+              <div>
+                <label class="hub-label" for="ltr-recipient">Kepada (Yth.)</label>
+                <input type="text" id="ltr-recipient" class="hub-input" value="HRD / Kepala Bagian Kepegawaian">
+              </div>
+              <div>
+                <label class="hub-label" for="ltr-city-date">Kota &amp; Tanggal Surat</label>
+                <input type="text" id="ltr-city-date" class="hub-input" value="Bogor, 23 Desember 2026">
+              </div>
+            </div>
+
+            <div class="hub-form-grid" style="margin-top:0.65rem;">
+              <div>
+                <label class="hub-label" for="ltr-source">Sumber Info Lowongan (opsional)</label>
+                <input type="text" id="ltr-source" class="hub-input" value="informasi lowongan kerja resmi perusahaan">
+              </div>
+              <div>
+                <label class="hub-label" for="ltr-attachments">Daftar Lampiran (pisah dengan koma)</label>
+                <input type="text" id="ltr-attachments" class="hub-input" value="Daftar Riwayat Hidup (CV), Fotokopi Ijazah D3 &amp; Transkrip Nilai, Surat Keterangan Kerja (Paklaring), KTP &amp; Pasfoto Terbaru">
+              </div>
+            </div>
+
+            <div style="margin-top:0.65rem;">
+              <label class="hub-label" for="ltr-extra">Catatan Tambahan / Nilai Jual Khusus (opsional)</label>
+              <textarea id="ltr-extra" class="hub-input" rows="2" placeholder="Penekanan khusus untuk perusahaan ini...">Saya siap berkontribusi langsung dalam pengelolaan basis data MySQL, optimasi query pelaporan, analisis alur sistem akuntansi sektor publik maupun korporat, serta pendampingan data audit.</textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1rem;">
+              <button type="button" class="btn btn-primary" id="open-letter-preview-btn">Pratinjau &amp; Cetak Surat Lamaran (A4)</button>
+              <button type="button" class="btn btn-secondary" id="copy-letter-text-btn">Salin Teks Surat</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: PIN & BACKUP SETTINGS -->
+        <div class="hub-panel" id="hub-panel-settings">
+          <form id="hub-change-pin-form" class="hub-add-form" style="margin-top:0;">
+            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.6rem;">Ubah PIN Ruang Pribadi</h4>
+            <div class="hub-form-grid">
+              <input type="password" id="new-pin-input" class="hub-input" inputmode="numeric" minlength="4" maxlength="12" placeholder="PIN baru (4–12 digit/karakter)" required>
+              <input type="password" id="confirm-pin-input" class="hub-input" inputmode="numeric" minlength="4" maxlength="12" placeholder="Ulangi PIN baru" required>
+            </div>
+            <div style="margin-top:0.65rem;">
+              <button type="submit" class="btn btn-primary">Simpan PIN Baru</button>
+            </div>
+          </form>
+
+          <div class="hub-add-form" style="margin-top:1rem;">
+            <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.35rem;">Cadangan / Sinkronisasi Link Antar Perangkat</h4>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+              Karena situs berjalan statis di browser, daftar link Google Drive Anda tersimpan di perangkat ini (`localStorage`). Gunakan Export/Import JSON jika ingin memindahkannya ke HP atau laptop lain.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <button type="button" class="btn btn-secondary" id="export-hub-btn">Export Data Berkas (.json)</button>
+              <label class="btn btn-cv" style="cursor:pointer;">
+                Import Data (.json)
+                <input type="file" id="import-hub-input" accept="application/json" style="display:none;">
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SURAT LAMARAN KERJA A4 PRINT SHEET (Printable & On-Screen Preview)
+       ===================================================================== -->
+  <div class="letter-preview-bar" role="region" aria-label="Kontrol Cetak Surat Lamaran">
+    <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+      <span style="font-weight:800; font-size:0.95rem;">Pratinjau Surat Lamaran Kerja (A4)</span>
+      <span style="font-size:0.78rem; color:#94a3b8;" class="desktop-only-btn">Siap cetak atau simpan sebagai PDF A4</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" id="letter-print-now">Cetak / Simpan PDF</button>
+      <button type="button" class="btn btn-secondary" id="close-letter-preview" style="background:#1e293b; color:#f8fafc; border-color:rgba(255,255,255,0.16);">Kembali</button>
+    </div>
+  </div>
+
+  <section class="letter-print-sheet" id="letter-print-sheet" aria-label="Surat Lamaran Kerja Siap Cetak">
+    <article class="letter-a4" id="letter-a4-doc"></article>
+  </section>
 
   <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -894,16 +894,465 @@
     directPrintBtn.addEventListener('click', () => openCvPreview());
   }
 
-  // Escape key closes modal or CV preview
+  // Escape key closes modal, CV preview, or cover letter preview
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (modalBackdrop && modalBackdrop.classList.contains('open')) {
         closeProjectModal();
+      } else if (hubModal && hubModal.classList.contains('open')) {
+        closeHubModal();
+      } else if (bodyEl.classList.contains('letter-preview-mode')) {
+        closeLetterPreview();
       } else if (bodyEl.classList.contains('cv-preview-mode')) {
         closeCvPreview();
       }
     }
   });
+
+  // =========================================================================
+  // PRIVATE CAREER HUB (PIN + GOOGLE DRIVE LINKS + COVER LETTER GENERATOR)
+  // =========================================================================
+  const HUB_STORAGE_KEY = 'myp_private_hub_v1';
+  const DEFAULT_PIN = '1906';
+  const DEFAULT_DOCS = [
+    {
+      id: 'ijazah-d3',
+      title: 'Ijazah & Transkrip Nilai D3 (UIKA Bogor)',
+      category: 'Ijazah & Transkrip',
+      url: ''
+    },
+    {
+      id: 'paklaring-tirta',
+      title: 'Paklaring — CV. Tirta Mahardika Utama (04 Sep 2021 – Jun 2026)',
+      category: 'Paklaring',
+      url: ''
+    },
+    {
+      id: 'paklaring-murfa',
+      title: 'Paklaring — PT. Murfa Surya Mahardhika (Jun 2014 – Sep 2020)',
+      category: 'Paklaring',
+      url: ''
+    },
+    {
+      id: 'ktp-pendukung',
+      title: 'Berkas Identitas & Pendukung Lainnya (Google Drive Folder)',
+      category: 'Lainnya',
+      url: ''
+    }
+  ];
+
+  function loadHubState() {
+    try {
+      const raw = localStorage.getItem(HUB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          pin: typeof parsed.pin === 'string' && parsed.pin.length >= 4 ? parsed.pin : DEFAULT_PIN,
+          docs: Array.isArray(parsed.docs) && parsed.docs.length ? parsed.docs : DEFAULT_DOCS
+        };
+      }
+    } catch {
+      // fallback to defaults
+    }
+    return { pin: DEFAULT_PIN, docs: [...DEFAULT_DOCS] };
+  }
+
+  let hubState = loadHubState();
+  let hubUnlocked = false;
+
+  function saveHubState() {
+    localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(hubState));
+  }
+
+  const hubModal = document.getElementById('private-hub-modal');
+  const hubCloseBtn = document.getElementById('hub-close-btn');
+  const hubLockBtn = document.getElementById('hub-lock-btn');
+  const hubPinView = document.getElementById('hub-pin-view');
+  const hubUnlockedView = document.getElementById('hub-unlocked-view');
+  const hubPinForm = document.getElementById('hub-pin-form');
+  const hubPinInput = document.getElementById('hub-pin-input');
+  const hubPinError = document.getElementById('hub-pin-error');
+  const hubDocList = document.getElementById('hub-doc-list');
+  const hubAddDocForm = document.getElementById('hub-add-doc-form');
+  const docTitleInput = document.getElementById('doc-title-input');
+  const docCategoryInput = document.getElementById('doc-category-input');
+  const docUrlInput = document.getElementById('doc-url-input');
+  const hubChangePinForm = document.getElementById('hub-change-pin-form');
+  const newPinInput = document.getElementById('new-pin-input');
+  const confirmPinInput = document.getElementById('confirm-pin-input');
+
+  function renderHubDocs() {
+    if (!hubDocList) return;
+    hubDocList.innerHTML = '';
+
+    hubState.docs.forEach((doc) => {
+      const row = document.createElement('div');
+      row.className = 'hub-doc-item';
+
+      const meta = document.createElement('div');
+      meta.className = 'hub-doc-meta';
+
+      const cat = document.createElement('span');
+      cat.className = 'hub-doc-cat';
+      cat.textContent = doc.category;
+
+      const title = document.createElement('strong');
+      title.textContent = doc.title;
+
+      const urlText = document.createElement('span');
+      urlText.className = 'hub-doc-url';
+      urlText.textContent = doc.url ? doc.url : 'Belum diisi — tempel link Google Drive Anda di bawah atau klik Atur';
+
+      meta.appendChild(cat);
+      meta.appendChild(title);
+      meta.appendChild(urlText);
+
+      const actions = document.createElement('div');
+      actions.className = 'hub-doc-actions';
+
+      if (doc.url) {
+        const openLink = document.createElement('a');
+        openLink.href = doc.url;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        openLink.className = 'btn btn-primary';
+        openLink.style.padding = '0.45rem 0.85rem';
+        openLink.style.fontSize = '0.78rem';
+        openLink.textContent = 'Buka / Unduh';
+        actions.appendChild(openLink);
+      } else {
+        const setBtn = document.createElement('button');
+        setBtn.type = 'button';
+        setBtn.className = 'btn btn-cv';
+        setBtn.style.padding = '0.45rem 0.85rem';
+        setBtn.style.fontSize = '0.78rem';
+        setBtn.textContent = 'Atur Link';
+        setBtn.addEventListener('click', () => {
+          docTitleInput.value = doc.title;
+          docCategoryInput.value = doc.category;
+          docUrlInput.focus();
+          showToast('Tempel URL Google Drive untuk berkas ini lalu klik Simpan Tautan');
+        });
+        actions.appendChild(setBtn);
+      }
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-secondary';
+      delBtn.style.padding = '0.45rem 0.7rem';
+      delBtn.style.fontSize = '0.78rem';
+      delBtn.textContent = 'Hapus';
+      delBtn.addEventListener('click', () => {
+        hubState.docs = hubState.docs.filter((d) => d.id !== doc.id);
+        saveHubState();
+        renderHubDocs();
+        showToast('Tautan berkas dihapus');
+      });
+      actions.appendChild(delBtn);
+
+      row.appendChild(meta);
+      row.appendChild(actions);
+      hubDocList.appendChild(row);
+    });
+  }
+
+  function syncHubAuthView() {
+    if (!hubPinView || !hubUnlockedView) return;
+    hubPinView.style.display = hubUnlocked ? 'none' : 'block';
+    hubUnlockedView.style.display = hubUnlocked ? 'block' : 'none';
+    if (hubLockBtn) hubLockBtn.style.display = hubUnlocked ? 'inline-flex' : 'none';
+    if (hubUnlocked) {
+      renderHubDocs();
+    } else if (hubPinInput) {
+      hubPinInput.value = '';
+      if (hubPinError) hubPinError.style.display = 'none';
+      window.setTimeout(() => hubPinInput.focus(), 60);
+    }
+  }
+
+  function openHubModal() {
+    if (!hubModal) return;
+    hubModal.classList.add('open');
+    bodyEl.style.overflow = 'hidden';
+    syncHubAuthView();
+  }
+
+  function closeHubModal() {
+    if (!hubModal) return;
+    hubModal.classList.remove('open');
+    bodyEl.style.overflow = '';
+  }
+
+  ['open-private-hub', 'mobile-private-hub', 'footer-private-hub', 'site-footer-hub'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', openHubModal);
+  });
+
+  if (hubCloseBtn) hubCloseBtn.addEventListener('click', closeHubModal);
+  if (hubModal) {
+    hubModal.addEventListener('click', (e) => {
+      if (e.target === hubModal) closeHubModal();
+    });
+  }
+
+  if (hubLockBtn) {
+    hubLockBtn.addEventListener('click', () => {
+      hubUnlocked = false;
+      syncHubAuthView();
+      showToast('Ruang Pribadi dikunci kembali');
+    });
+  }
+
+  if (hubPinForm) {
+    hubPinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = (hubPinInput.value || '').trim();
+      if (entered === hubState.pin) {
+        hubUnlocked = true;
+        if (hubPinError) hubPinError.style.display = 'none';
+        syncHubAuthView();
+        showToast('Ruang Berkas Pribadi terbuka');
+      } else {
+        if (hubPinError) {
+          hubPinError.textContent = 'PIN salah. Gunakan PIN Anda (default: 1906).';
+          hubPinError.style.display = 'block';
+        }
+        hubPinInput.select();
+      }
+    });
+  }
+
+  // Hub Tabs
+  const hubTabBtns = document.querySelectorAll('[data-hub-tab]');
+  const hubPanels = document.querySelectorAll('.hub-panel');
+  hubTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-hub-tab');
+      hubTabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      hubPanels.forEach((p) => p.classList.toggle('active', p.id === `hub-panel-${target}`));
+    });
+  });
+
+  // Add or update Google Drive link
+  if (hubAddDocForm) {
+    hubAddDocForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = docTitleInput.value.trim();
+      const category = docCategoryInput.value;
+      const url = docUrlInput.value.trim();
+      if (!title || !url) return;
+
+      const existing = hubState.docs.find((d) => d.title.toLowerCase() === title.toLowerCase());
+      if (existing) {
+        existing.category = category;
+        existing.url = url;
+      } else {
+        hubState.docs.unshift({
+          id: `doc-${Date.now()}`,
+          title,
+          category,
+          url
+        });
+      }
+
+      saveHubState();
+      renderHubDocs();
+      hubAddDocForm.reset();
+      showToast('Tautan Google Drive tersimpan');
+    });
+  }
+
+  // Change PIN
+  if (hubChangePinForm) {
+    hubChangePinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const p1 = newPinInput.value.trim();
+      const p2 = confirmPinInput.value.trim();
+      if (p1.length < 4) {
+        showToast('PIN minimal 4 karakter');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('Konfirmasi PIN tidak cocok');
+        return;
+      }
+      hubState.pin = p1;
+      saveHubState();
+      hubChangePinForm.reset();
+      showToast('PIN Ruang Pribadi berhasil diperbarui');
+    });
+  }
+
+  // Export & Import Hub Backup JSON
+  const exportHubBtn = document.getElementById('export-hub-btn');
+  const importHubInput = document.getElementById('import-hub-input');
+
+  if (exportHubBtn) {
+    exportHubBtn.addEventListener('click', () => {
+      const payload = JSON.stringify(hubState, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ruang-berkas-yusup-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh');
+    });
+  }
+
+  if (importHubInput) {
+    importHubInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed.docs)) {
+          hubState.docs = parsed.docs;
+          if (typeof parsed.pin === 'string' && parsed.pin.length >= 4) {
+            hubState.pin = parsed.pin;
+          }
+          saveHubState();
+          renderHubDocs();
+          showToast('Data berkas berhasil dipulihkan');
+        }
+      } catch {
+        showToast('File JSON tidak valid');
+      }
+      importHubInput.value = '';
+    });
+  }
+
+  // Cover Letter Generator (Surat Lamaran Kerja A4)
+  const ltrCompany = document.getElementById('ltr-company');
+  const ltrPosition = document.getElementById('ltr-position');
+  const ltrRecipient = document.getElementById('ltr-recipient');
+  const ltrCityDate = document.getElementById('ltr-city-date');
+  const ltrSource = document.getElementById('ltr-source');
+  const ltrAttachments = document.getElementById('ltr-attachments');
+  const ltrExtra = document.getElementById('ltr-extra');
+  const letterA4Doc = document.getElementById('letter-a4-doc');
+  const openLetterPreviewBtn = document.getElementById('open-letter-preview-btn');
+  const copyLetterTextBtn = document.getElementById('copy-letter-text-btn');
+  const letterPrintNowBtn = document.getElementById('letter-print-now');
+  const closeLetterPreviewBtn = document.getElementById('close-letter-preview');
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getLetterData() {
+    const attachmentsRaw = (ltrAttachments ? ltrAttachments.value : '').trim();
+    const attachments = attachmentsRaw
+      ? attachmentsRaw.split(',').map((s) => s.trim()).filter(Boolean)
+      : ['Daftar Riwayat Hidup (CV)', 'Fotokopi Ijazah D3 & Transkrip Nilai', 'Surat Keterangan Kerja (Paklaring)'];
+
+    return {
+      company: (ltrCompany ? ltrCompany.value : '').trim() || 'Perusahaan / Instansi Tujuan',
+      position: (ltrPosition ? ltrPosition.value : '').trim() || 'IT Specialist & System Analyst',
+      recipient: (ltrRecipient ? ltrRecipient.value : '').trim() || 'HRD / Kepala Bagian Kepegawaian',
+      cityDate: (ltrCityDate ? ltrCityDate.value : '').trim() || 'Bogor, 23 Desember 2026',
+      source: (ltrSource ? ltrSource.value : '').trim() || 'informasi lowongan kerja resmi perusahaan',
+      attachments,
+      extra: (ltrExtra ? ltrExtra.value : '').trim()
+    };
+  }
+
+  function renderLetterDocument() {
+    if (!letterA4Doc) return;
+    const d = getLetterData();
+    const attachLis = d.attachments.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    const extraPara = d.extra ? `<p>${escapeHtml(d.extra)}</p>` : '';
+
+    letterA4Doc.innerHTML = `
+      <div class="ltr-date">${escapeHtml(d.cityDate)}</div>
+
+      <div class="ltr-subject">
+        <div><strong>Perihal:</strong> Lamaran Pekerjaan — Posisi ${escapeHtml(d.position)}</div>
+        <div><strong>Lampiran:</strong> ${d.attachments.length} berkas</div>
+      </div>
+
+      <div class="ltr-to">
+        <div>Kepada Yth.</div>
+        <div><strong>${escapeHtml(d.recipient)}</strong></div>
+        <div><strong>${escapeHtml(d.company)}</strong></div>
+        <div>Di Tempat</div>
+      </div>
+
+      <p>Dengan hormat,</p>
+
+      <p>
+        Berdasarkan ${escapeHtml(d.source)}, saya bermaksud mengajukan lamaran pekerjaan untuk bergabung di
+        <strong>${escapeHtml(d.company)}</strong> pada posisi <strong>${escapeHtml(d.position)}</strong>.
+        Berikut adalah data diri singkat saya:
+      </p>
+
+      <table class="ltr-bio-table">
+        <tr><td>Nama Lengkap</td><td>:</td><td>Muhamad Yusup Permana</td></tr>
+        <tr><td>Pendidikan Terakhir</td><td>:</td><td>D3 Keuangan dan Perbankan — Universitas Ibn Khaldun Bogor (IPK 3.19)</td></tr>
+        <tr><td>Alamat</td><td>:</td><td>Kp. Bojongsari, RT 004 RW 001, Desa Neglasari, Kec. Dramaga, Kab. Bogor (16680), Jawa Barat</td></tr>
+        <tr><td>No. Telepon / WhatsApp</td><td>:</td><td>+62 812-7148-8583</td></tr>
+        <tr><td>Email</td><td>:</td><td>yusuppermana52@gmail.com</td></tr>
+        <tr><td>Portofolio Online</td><td>:</td><td>https://yusuppermana.github.io/yusuppermana/</td></tr>
+      </table>
+
+      <p>
+        Saya memiliki pengalaman lebih dari 10 tahun di bidang Teknologi Informasi dan sistem keuangan sektor publik, di antaranya sebagai
+        <strong>Supervisor 2</strong> di <strong>CV. Tirta Mahardika Utama</strong> (04 September 2021 – 11 Juni 2026) serta
+        <strong>Akuntan Keuangan</strong> di <strong>PT. Murfa Surya Mahardhika</strong> (Juni 2014 – September 2020).
+        Saya terbiasa menangani implementasi aplikasi daerah (SIMAKDA, SIMBAKDA, SIMBLUD, SIAPBOS), pengolahan dan optimasi query MySQL,
+        rekonsiliasi data keuangan/aset, koordinasi tim programmer, serta pendampingan teknis pemeriksaan audit BPK.
+      </p>
+
+      ${extraPara}
+
+      <div>Sebagai bahan pertimbangan, bersama surat ini saya lampirkan:</div>
+      <ol class="ltr-attach-list">${attachLis}</ol>
+
+      <p>
+        Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahap wawancara agar dapat menjelaskan kompetensi dan pengalaman saya secara lebih rinci. Atas perhatian dan kesempatan yang diberikan, saya ucapkan terima kasih.
+      </p>
+
+      <div class="ltr-sign">
+        <div>Hormat saya,</div>
+        <div class="ltr-sign-name">Muhamad Yusup Permana</div>
+      </div>
+    `;
+  }
+
+  function openLetterPreview() {
+    renderLetterDocument();
+    closeHubModal();
+    bodyEl.classList.remove('cv-preview-mode');
+    bodyEl.classList.add('letter-preview-mode');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function closeLetterPreview() {
+    bodyEl.classList.remove('letter-preview-mode');
+  }
+
+  if (openLetterPreviewBtn) openLetterPreviewBtn.addEventListener('click', openLetterPreview);
+  if (closeLetterPreviewBtn) closeLetterPreviewBtn.addEventListener('click', closeLetterPreview);
+  if (letterPrintNowBtn) letterPrintNowBtn.addEventListener('click', () => window.print());
+
+  if (copyLetterTextBtn) {
+    copyLetterTextBtn.addEventListener('click', async () => {
+      renderLetterDocument();
+      const plainText = letterA4Doc ? letterA4Doc.innerText : '';
+      try {
+        await navigator.clipboard.writeText(plainText);
+        showToast('Teks surat lamaran disalin ke clipboard');
+      } catch {
+        showToast('Gunakan Pratinjau & Cetak untuk menyalin atau simpan PDF');
+      }
+    });
+  }
 
   // Initialize language & year
   const yearNow = document.getElementById('year-now');
