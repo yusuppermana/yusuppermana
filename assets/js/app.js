@@ -910,10 +910,9 @@
   });
 
   // =========================================================================
-  // PRIVATE CAREER HUB (PIN + GOOGLE DRIVE LINKS + COVER LETTER GENERATOR)
+  // PRIVATE CAREER HUB (USER-DEFINED PIN + GOOGLE DRIVE + COVER LETTER)
   // =========================================================================
   const HUB_STORAGE_KEY = 'myp_private_hub_v1';
-  const DEFAULT_PIN = '1906';
   const DEFAULT_DOCS = [
     {
       id: 'ijazah-d3',
@@ -941,20 +940,31 @@
     }
   ];
 
+  async function hashPin(pinText) {
+    if (window.crypto && window.crypto.subtle) {
+      const data = new TextEncoder().encode(`myp-hub::${pinText}`);
+      const buf = await window.crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+    return `plain::${pinText}`;
+  }
+
   function loadHubState() {
     try {
       const raw = localStorage.getItem(HUB_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
-          pin: typeof parsed.pin === 'string' && parsed.pin.length >= 4 ? parsed.pin : DEFAULT_PIN,
-          docs: Array.isArray(parsed.docs) && parsed.docs.length ? parsed.docs : DEFAULT_DOCS
+          pinHash: typeof parsed.pinHash === 'string' && parsed.pinHash.length > 0 ? parsed.pinHash : null,
+          docs: Array.isArray(parsed.docs) && parsed.docs.length ? parsed.docs : [...DEFAULT_DOCS]
         };
       }
     } catch {
-      // fallback to defaults
+      // fallback to empty PIN setup
     }
-    return { pin: DEFAULT_PIN, docs: [...DEFAULT_DOCS] };
+    return { pinHash: null, docs: [...DEFAULT_DOCS] };
   }
 
   let hubState = loadHubState();
@@ -971,6 +981,10 @@
   const hubUnlockedView = document.getElementById('hub-unlocked-view');
   const hubPinForm = document.getElementById('hub-pin-form');
   const hubPinInput = document.getElementById('hub-pin-input');
+  const hubPinHeading = document.getElementById('hub-pin-heading');
+  const hubPinDesc = document.getElementById('hub-pin-desc');
+  const hubPinSubmit = document.getElementById('hub-pin-submit');
+  const hubPinHint = document.getElementById('hub-pin-hint');
   const hubPinError = document.getElementById('hub-pin-error');
   const hubDocList = document.getElementById('hub-doc-list');
   const hubAddDocForm = document.getElementById('hub-add-doc-form');
@@ -1064,6 +1078,24 @@
     if (hubUnlocked) {
       renderHubDocs();
     } else if (hubPinInput) {
+      const hasPin = Boolean(hubState.pinHash);
+      if (hubPinHeading) {
+        hubPinHeading.textContent = hasPin ? 'Masukkan PIN Ruang Pribadi' : 'Buat PIN Baru Ruang Pribadi';
+      }
+      if (hubPinDesc) {
+        hubPinDesc.textContent = hasPin
+          ? 'Folder berkas asli Anda tetap aman di Google Drive pribadi (Restricted). Masukkan PIN Anda untuk membuka panel tautan berkas & pembuat surat lamaran.'
+          : 'Belum ada PIN pada perangkat ini. Silakan buat PIN pribadi Anda (minimal 4 digit/karakter) untuk mengunci ruang berkas di browser ini.';
+      }
+      if (hubPinSubmit) {
+        hubPinSubmit.textContent = hasPin ? 'Buka' : 'Buat PIN & Masuk';
+      }
+      if (hubPinHint) {
+        hubPinHint.textContent = hasPin
+          ? 'Akses khusus pemilik portofolio. Data tautan tersimpan lokal di browser perangkat ini.'
+          : 'Tidak ada PIN bawaan — PIN yang Anda buat hanya disimpan dalam bentuk hash di browser perangkat ini.';
+      }
+      hubPinInput.placeholder = hasPin ? 'Masukkan PIN Anda' : 'Buat PIN baru (min. 4 digit)';
       hubPinInput.value = '';
       if (hubPinError) hubPinError.style.display = 'none';
       window.setTimeout(() => hubPinInput.focus(), 60);
@@ -1104,17 +1136,37 @@
   }
 
   if (hubPinForm) {
-    hubPinForm.addEventListener('submit', (e) => {
+    hubPinForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const entered = (hubPinInput.value || '').trim();
-      if (entered === hubState.pin) {
+      if (entered.length < 4) {
+        if (hubPinError) {
+          hubPinError.textContent = 'PIN minimal 4 digit atau karakter.';
+          hubPinError.style.display = 'block';
+        }
+        hubPinInput.focus();
+        return;
+      }
+
+      const enteredHash = await hashPin(entered);
+      if (!hubState.pinHash) {
+        hubState.pinHash = enteredHash;
+        saveHubState();
+        hubUnlocked = true;
+        if (hubPinError) hubPinError.style.display = 'none';
+        syncHubAuthView();
+        showToast('PIN pribadi berhasil dibuat & ruang berkas terbuka');
+        return;
+      }
+
+      if (enteredHash === hubState.pinHash) {
         hubUnlocked = true;
         if (hubPinError) hubPinError.style.display = 'none';
         syncHubAuthView();
         showToast('Ruang Berkas Pribadi terbuka');
       } else {
         if (hubPinError) {
-          hubPinError.textContent = 'PIN salah. Gunakan PIN Anda (default: 1906).';
+          hubPinError.textContent = 'PIN tidak sesuai. Silakan coba lagi.';
           hubPinError.style.display = 'block';
         }
         hubPinInput.select();
@@ -1164,7 +1216,7 @@
 
   // Change PIN
   if (hubChangePinForm) {
-    hubChangePinForm.addEventListener('submit', (e) => {
+    hubChangePinForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const p1 = newPinInput.value.trim();
       const p2 = confirmPinInput.value.trim();
@@ -1176,7 +1228,7 @@
         showToast('Konfirmasi PIN tidak cocok');
         return;
       }
-      hubState.pin = p1;
+      hubState.pinHash = await hashPin(p1);
       saveHubState();
       hubChangePinForm.reset();
       showToast('PIN Ruang Pribadi berhasil diperbarui');
@@ -1189,7 +1241,7 @@
 
   if (exportHubBtn) {
     exportHubBtn.addEventListener('click', () => {
-      const payload = JSON.stringify(hubState, null, 2);
+      const payload = JSON.stringify({ docs: hubState.docs, pinHash: hubState.pinHash }, null, 2);
       const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1210,8 +1262,8 @@
         const parsed = JSON.parse(text);
         if (Array.isArray(parsed.docs)) {
           hubState.docs = parsed.docs;
-          if (typeof parsed.pin === 'string' && parsed.pin.length >= 4) {
-            hubState.pin = parsed.pin;
+          if (typeof parsed.pinHash === 'string' && parsed.pinHash.length > 0) {
+            hubState.pinHash = parsed.pinHash;
           }
           saveHubState();
           renderHubDocs();

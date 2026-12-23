@@ -1089,15 +1089,15 @@
         </div>
         <h4 id="hub-pin-heading" style="font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;">Masukkan PIN Ruang Pribadi</h4>
         <p id="hub-pin-desc" style="font-size:0.85rem; color:var(--text-secondary); max-width:440px; margin:0 auto 1.15rem;">
-          Folder berkas asli Anda tetap aman di Google Drive pribadi (Restricted). Masukkan PIN untuk membuka panel tautan berkas &amp; pembuat surat lamaran.
+          Folder berkas asli Anda tetap aman di Google Drive pribadi (Restricted). Masukkan PIN Anda untuk membuka panel tautan berkas &amp; pembuat surat lamaran.
         </p>
         <form id="hub-pin-form" class="hub-pin-form">
-          <input type="password" id="hub-pin-input" class="hub-input" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN (default: 1906)" required>
+          <input type="password" id="hub-pin-input" class="hub-input" inputmode="numeric" autocomplete="off" minlength="4" maxlength="12" placeholder="Masukkan PIN Anda" required>
           <button type="submit" class="btn btn-primary" id="hub-pin-submit">Buka</button>
         </form>
         <p id="hub-pin-error" class="hub-error-text" style="display:none;"></p>
-        <p class="hub-hint-text">
-          PIN bawaan: <code>1906</code> — setelah masuk Anda dapat mengganti PIN, menambah link Google Drive pribadi, dan menyimpannya (tersimpan di browser perangkat ini).
+        <p class="hub-hint-text" id="hub-pin-hint">
+          Akses khusus pemilik portofolio. Data tautan tersimpan lokal di browser perangkat ini.
         </p>
       </div>
 
