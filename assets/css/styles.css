@@ -2437,8 +2437,15 @@ body.letter-preview-mode .letter-print-sheet {
 }
 
 @media print {
-  body.letter-preview-mode .cv-print-sheet {
+  body.letter-preview-mode .cv-print-sheet,
+  body.letter-preview-mode .letter-preview-bar,
+  .letter-preview-bar {
     display: none !important;
+  }
+
+  body.letter-preview-mode {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
 
   body.letter-preview-mode .letter-print-sheet {
@@ -2455,8 +2462,7 @@ body.letter-preview-mode .letter-print-sheet {
     padding: 18mm 20mm !important;
   }
 
-  body:not(.letter-preview-mode) .letter-print-sheet,
-  body:not(.letter-preview-mode) .letter-preview-bar {
+  body:not(.letter-preview-mode) .letter-print-sheet {
     display: none !important;
   }
 }
