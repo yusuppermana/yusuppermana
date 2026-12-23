@@ -1282,7 +1282,12 @@
   const ltrRecipient = document.getElementById('ltr-recipient');
   const ltrCityDate = document.getElementById('ltr-city-date');
   const ltrSource = document.getElementById('ltr-source');
-  const ltrAttachments = document.getElementById('ltr-attachments');
+  const ltrAttachListUi = document.getElementById('ltr-attach-list-ui');
+  const ltrAttachCount = document.getElementById('ltr-attach-count');
+  const newAttachInput = document.getElementById('new-attach-input');
+  const addAttachBtn = document.getElementById('add-attach-btn');
+  const presetAttachBtns = document.querySelectorAll('.ltr-chip-btn[data-preset-attach]');
+  const ltrForm = document.getElementById('letter-form');
   const ltrPaperSize = document.getElementById('ltr-paper-size');
   const ltrExtra = document.getElementById('ltr-extra');
   const letterA4Doc = document.getElementById('letter-a4-doc');
@@ -1292,6 +1297,179 @@
   const copyLetterTextBtn = document.getElementById('copy-letter-text-btn');
   const letterPrintNowBtn = document.getElementById('letter-print-now');
   const closeLetterPreviewBtn = document.getElementById('close-letter-preview');
+
+  const ATTACH_STORAGE_KEY = 'myp_letter_attachments_v1';
+  const DEFAULT_ATTACHMENTS = [
+    { text: 'Daftar Riwayat Hidup (CV)', checked: true },
+    { text: 'Fotokopi Ijazah D3 & Transkrip Nilai', checked: true },
+    { text: 'Surat Keterangan Kerja (Paklaring)', checked: true },
+    { text: 'KTP & Pasfoto Terbaru', checked: true }
+  ];
+
+  function loadAttachments() {
+    try {
+      const raw = localStorage.getItem(ATTACH_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .filter((item) => item && typeof item.text === 'string')
+            .map((item) => ({ text: item.text, checked: Boolean(item.checked) }));
+        }
+      }
+    } catch {
+      // fallback
+    }
+    return DEFAULT_ATTACHMENTS.map((item) => ({ ...item }));
+  }
+
+  let attachmentsState = loadAttachments();
+
+  function saveAttachments() {
+    localStorage.setItem(ATTACH_STORAGE_KEY, JSON.stringify(attachmentsState));
+  }
+
+  function updateAttachCount() {
+    if (!ltrAttachCount) return;
+    const count = attachmentsState.filter((a) => a.checked && a.text.trim()).length;
+    ltrAttachCount.textContent = `${count} terpilih`;
+  }
+
+  function renderAttachmentBuilder() {
+    if (!ltrAttachListUi) return;
+    ltrAttachListUi.innerHTML = '';
+
+    let activeNumber = 0;
+    attachmentsState.forEach((item, idx) => {
+      if (item.checked && item.text.trim()) activeNumber += 1;
+
+      const row = document.createElement('div');
+      row.className = `ltr-attach-row${item.checked ? '' : ' unchecked'}`;
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.className = 'ltr-attach-check';
+      checkbox.checked = item.checked;
+      checkbox.title = 'Sertakan lampiran ini';
+      checkbox.addEventListener('change', () => {
+        attachmentsState[idx].checked = checkbox.checked;
+        saveAttachments();
+        renderAttachmentBuilder();
+      });
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'ltr-attach-num';
+      numSpan.textContent = item.checked ? `${activeNumber}.` : '–';
+
+      const textInput = document.createElement('input');
+      textInput.type = 'text';
+      textInput.className = 'ltr-attach-text';
+      textInput.value = item.text;
+      textInput.addEventListener('input', () => {
+        attachmentsState[idx].text = textInput.value;
+        saveAttachments();
+        updateAttachCount();
+      });
+
+      const controls = document.createElement('div');
+      controls.className = 'ltr-attach-controls';
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'ltr-mini-btn';
+      upBtn.textContent = '↑';
+      upBtn.title = 'Naikkan urutan';
+      upBtn.disabled = idx === 0;
+      upBtn.addEventListener('click', () => {
+        if (idx === 0) return;
+        const tmp = attachmentsState[idx - 1];
+        attachmentsState[idx - 1] = attachmentsState[idx];
+        attachmentsState[idx] = tmp;
+        saveAttachments();
+        renderAttachmentBuilder();
+      });
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'ltr-mini-btn';
+      downBtn.textContent = '↓';
+      downBtn.title = 'Turunkan urutan';
+      downBtn.disabled = idx === attachmentsState.length - 1;
+      downBtn.addEventListener('click', () => {
+        if (idx >= attachmentsState.length - 1) return;
+        const tmp = attachmentsState[idx + 1];
+        attachmentsState[idx + 1] = attachmentsState[idx];
+        attachmentsState[idx] = tmp;
+        saveAttachments();
+        renderAttachmentBuilder();
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'ltr-mini-btn danger';
+      delBtn.textContent = '✕';
+      delBtn.title = 'Hapus lampiran';
+      delBtn.addEventListener('click', () => {
+        attachmentsState.splice(idx, 1);
+        saveAttachments();
+        renderAttachmentBuilder();
+      });
+
+      controls.appendChild(upBtn);
+      controls.appendChild(downBtn);
+      controls.appendChild(delBtn);
+
+      row.appendChild(checkbox);
+      row.appendChild(numSpan);
+      row.appendChild(textInput);
+      row.appendChild(controls);
+      ltrAttachListUi.appendChild(row);
+    });
+
+    updateAttachCount();
+  }
+
+  function addAttachmentItem(rawText) {
+    const clean = String(rawText || '').trim();
+    if (!clean) return;
+    const existing = attachmentsState.find((a) => a.text.trim().toLowerCase() === clean.toLowerCase());
+    if (existing) {
+      existing.checked = true;
+      showToast(`"${clean}" diaktifkan`);
+    } else {
+      attachmentsState.push({ text: clean, checked: true });
+      showToast(`Lampiran ditambahkan: ${clean}`);
+    }
+    saveAttachments();
+    renderAttachmentBuilder();
+  }
+
+  if (ltrForm) {
+    ltrForm.addEventListener('submit', (e) => e.preventDefault());
+  }
+
+  if (addAttachBtn && newAttachInput) {
+    addAttachBtn.addEventListener('click', () => {
+      addAttachmentItem(newAttachInput.value);
+      newAttachInput.value = '';
+      newAttachInput.focus();
+    });
+    newAttachInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addAttachmentItem(newAttachInput.value);
+        newAttachInput.value = '';
+      }
+    });
+  }
+
+  presetAttachBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      addAttachmentItem(btn.getAttribute('data-preset-attach'));
+    });
+  });
+
+  renderAttachmentBuilder();
 
   const PAPER_SPECS = {
     a4: { label: 'A4 (210 × 297 mm)', cssSize: 'A4 portrait' },
@@ -1343,10 +1521,9 @@
   }
 
   function getLetterData() {
-    const attachmentsRaw = (ltrAttachments ? ltrAttachments.value : '').trim();
-    const attachments = attachmentsRaw
-      ? attachmentsRaw.split(',').map((s) => s.trim()).filter(Boolean)
-      : ['Daftar Riwayat Hidup (CV)', 'Fotokopi Ijazah D3 & Transkrip Nilai', 'Surat Keterangan Kerja (Paklaring)'];
+    const attachments = attachmentsState
+      .filter((item) => item.checked && item.text.trim())
+      .map((item) => item.text.trim());
 
     return {
       company: (ltrCompany ? ltrCompany.value : '').trim() || 'Perusahaan / Instansi Tujuan',
@@ -1362,7 +1539,10 @@
   function renderLetterDocument() {
     if (!letterA4Doc) return;
     const d = getLetterData();
-    const attachLis = d.attachments.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    const attachSection = d.attachments.length
+      ? `<div>Sebagai bahan pertimbangan, bersama surat ini saya lampirkan:</div>
+         <ol class="ltr-attach-list">${d.attachments.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol>`
+      : '';
     const extraPara = d.extra ? `<p>${escapeHtml(d.extra)}</p>` : '';
 
     letterA4Doc.innerHTML = `
@@ -1370,7 +1550,7 @@
 
       <div class="ltr-subject">
         <div><strong>Perihal:</strong> Lamaran Pekerjaan — Posisi ${escapeHtml(d.position)}</div>
-        <div><strong>Lampiran:</strong> ${d.attachments.length} berkas</div>
+        <div><strong>Lampiran:</strong> ${d.attachments.length ? `${d.attachments.length} berkas` : '-'}</div>
       </div>
 
       <div class="ltr-to">
@@ -1407,8 +1587,7 @@
 
       ${extraPara}
 
-      <div>Sebagai bahan pertimbangan, bersama surat ini saya lampirkan:</div>
-      <ol class="ltr-attach-list">${attachLis}</ol>
+      ${attachSection}
 
       <p>
         Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahap wawancara agar dapat menjelaskan kompetensi dan pengalaman saya secara lebih rinci. Atas perhatian dan kesempatan yang diberikan, saya ucapkan terima kasih.

@@ -1166,13 +1166,6 @@
                 <input type="text" id="ltr-source" class="hub-input" value="informasi lowongan kerja resmi perusahaan">
               </div>
               <div>
-                <label class="hub-label" for="ltr-attachments">Daftar Lampiran (pisah dengan koma)</label>
-                <input type="text" id="ltr-attachments" class="hub-input" value="Daftar Riwayat Hidup (CV), Fotokopi Ijazah D3 &amp; Transkrip Nilai, Surat Keterangan Kerja (Paklaring), KTP &amp; Pasfoto Terbaru">
-              </div>
-            </div>
-
-            <div class="hub-form-grid" style="margin-top:0.65rem;">
-              <div>
                 <label class="hub-label" for="ltr-paper-size">Ukuran Kertas Cetak</label>
                 <select id="ltr-paper-size" class="hub-input">
                   <option value="a4" selected>A4 (210 × 297 mm)</option>
@@ -1180,10 +1173,30 @@
                   <option value="letter">Letter / Kuarto (216 × 279 mm)</option>
                 </select>
               </div>
-              <div>
-                <label class="hub-label" for="ltr-extra">Catatan Tambahan / Nilai Jual Khusus (opsional)</label>
-                <textarea id="ltr-extra" class="hub-input" rows="2" placeholder="Penekanan khusus untuk perusahaan ini...">Saya siap berkontribusi langsung dalam pengelolaan basis data MySQL, optimasi query pelaporan, analisis alur sistem akuntansi sektor publik maupun korporat, serta pendampingan data audit.</textarea>
+            </div>
+
+            <div class="ltr-attach-builder" style="margin-top:0.75rem;">
+              <div class="ltr-attach-head">
+                <label class="hub-label" style="margin-bottom:0;">Daftar Lampiran Fleksibel (Centang, Edit, Urutkan, atau Tambah)</label>
+                <span id="ltr-attach-count" class="ltr-attach-badge">4 terpilih</span>
               </div>
+              <div id="ltr-attach-list-ui" class="ltr-attach-list-ui"></div>
+              <div class="ltr-attach-add-row">
+                <input type="text" id="new-attach-input" class="hub-input" placeholder="Ketik lampiran baru (mis. Fotokopi SKCK / Sertifikat Keahlian)">
+                <button type="button" class="btn btn-cv" id="add-attach-btn">+ Tambah</button>
+              </div>
+              <div class="ltr-preset-chips" aria-label="Tambah Cepat Lampiran">
+                <button type="button" class="ltr-chip-btn" data-preset-attach="Fotokopi SKCK">+ SKCK</button>
+                <button type="button" class="ltr-chip-btn" data-preset-attach="Sertifikat Keahlian / Pelatihan">+ Sertifikat</button>
+                <button type="button" class="ltr-chip-btn" data-preset-attach="Portofolio Sistem &amp; Projek Pemda">+ Portofolio Projek</button>
+                <button type="button" class="ltr-chip-btn" data-preset-attach="Fotokopi NPWP &amp; Kartu BPJS">+ NPWP / BPJS</button>
+                <button type="button" class="ltr-chip-btn" data-preset-attach="Surat Keterangan Sehat">+ Surat Sehat</button>
+              </div>
+            </div>
+
+            <div style="margin-top:0.75rem;">
+              <label class="hub-label" for="ltr-extra">Catatan Tambahan / Nilai Jual Khusus (opsional)</label>
+              <textarea id="ltr-extra" class="hub-input" rows="2" placeholder="Penekanan khusus untuk perusahaan ini...">Saya siap berkontribusi langsung dalam pengelolaan basis data MySQL, optimasi query pelaporan, analisis alur sistem akuntansi sektor publik maupun korporat, serta pendampingan data audit.</textarea>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1rem;">
