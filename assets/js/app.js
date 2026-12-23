@@ -1283,12 +1283,56 @@
   const ltrCityDate = document.getElementById('ltr-city-date');
   const ltrSource = document.getElementById('ltr-source');
   const ltrAttachments = document.getElementById('ltr-attachments');
+  const ltrPaperSize = document.getElementById('ltr-paper-size');
   const ltrExtra = document.getElementById('ltr-extra');
   const letterA4Doc = document.getElementById('letter-a4-doc');
+  const letterPreviewTitle = document.getElementById('letter-preview-title');
+  const paperPickBtns = document.querySelectorAll('.cv-ver-btn[data-paper-pick]');
   const openLetterPreviewBtn = document.getElementById('open-letter-preview-btn');
   const copyLetterTextBtn = document.getElementById('copy-letter-text-btn');
   const letterPrintNowBtn = document.getElementById('letter-print-now');
   const closeLetterPreviewBtn = document.getElementById('close-letter-preview');
+
+  const PAPER_SPECS = {
+    a4: { label: 'A4 (210 × 297 mm)', cssSize: 'A4 portrait' },
+    f4: { label: 'F4 / Folio (215 × 330 mm)', cssSize: '215mm 330mm' },
+    letter: { label: 'Letter / Kuarto (216 × 279 mm)', cssSize: 'letter portrait' }
+  };
+
+  let currentPaperSize = localStorage.getItem('myp_letter_paper') || 'a4';
+  let dynamicPageStyle = document.getElementById('dynamic-print-page-style');
+  if (!dynamicPageStyle) {
+    dynamicPageStyle = document.createElement('style');
+    dynamicPageStyle.id = 'dynamic-print-page-style';
+    document.head.appendChild(dynamicPageStyle);
+  }
+
+  function applyPaperSize(paperKey) {
+    const key = PAPER_SPECS[paperKey] ? paperKey : 'a4';
+    currentPaperSize = key;
+    localStorage.setItem('myp_letter_paper', key);
+    bodyEl.setAttribute('data-letter-paper', key);
+    if (ltrPaperSize) ltrPaperSize.value = key;
+    if (letterPreviewTitle) {
+      letterPreviewTitle.textContent = `Pratinjau Surat Lamaran (${PAPER_SPECS[key].label})`;
+    }
+    paperPickBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-paper-pick') === key);
+    });
+    dynamicPageStyle.textContent = bodyEl.classList.contains('letter-preview-mode')
+      ? `@media print { @page { size: ${PAPER_SPECS[key].cssSize}; margin: 0; } }`
+      : '';
+  }
+
+  applyPaperSize(currentPaperSize);
+
+  if (ltrPaperSize) {
+    ltrPaperSize.addEventListener('change', () => applyPaperSize(ltrPaperSize.value));
+  }
+
+  paperPickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyPaperSize(btn.getAttribute('data-paper-pick')));
+  });
 
   function escapeHtml(str) {
     return String(str)
@@ -1382,11 +1426,13 @@
     closeHubModal();
     bodyEl.classList.remove('cv-preview-mode');
     bodyEl.classList.add('letter-preview-mode');
+    applyPaperSize(ltrPaperSize ? ltrPaperSize.value : currentPaperSize);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function closeLetterPreview() {
     bodyEl.classList.remove('letter-preview-mode');
+    dynamicPageStyle.textContent = '';
   }
 
   if (openLetterPreviewBtn) openLetterPreviewBtn.addEventListener('click', openLetterPreview);

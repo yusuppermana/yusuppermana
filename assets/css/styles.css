@@ -2355,6 +2355,14 @@ body.letter-preview-mode .letter-print-sheet {
   margin: 1.25rem auto 0;
 }
 
+body.letter-preview-mode[data-letter-paper="f4"] .letter-print-sheet {
+  width: 215mm;
+}
+
+body.letter-preview-mode[data-letter-paper="letter"] .letter-print-sheet {
+  width: 216mm;
+}
+
 .letter-a4 {
   background: #ffffff;
   color: #111827;
@@ -2365,6 +2373,20 @@ body.letter-preview-mode .letter-print-sheet {
   border-radius: 4px;
   font-size: 9.5pt;
   line-height: 1.48;
+}
+
+body.letter-preview-mode[data-letter-paper="f4"] .letter-a4 {
+  min-height: 325mm;
+  padding: 16mm 18mm;
+  font-size: 10pt;
+  line-height: 1.56;
+}
+
+body.letter-preview-mode[data-letter-paper="letter"] .letter-a4 {
+  min-height: 274mm;
+  padding: 11mm 16mm;
+  font-size: 9.2pt;
+  line-height: 1.42;
 }
 
 @media (max-width: 720px) {
@@ -2451,7 +2473,7 @@ body.letter-preview-mode .letter-print-sheet {
 
   body.letter-preview-mode .letter-print-sheet {
     display: block !important;
-    width: 210mm !important;
+    width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     height: auto !important;
@@ -2465,6 +2487,20 @@ body.letter-preview-mode .letter-print-sheet {
     max-height: 288mm !important;
     overflow: hidden !important;
     padding: 13mm 17mm !important;
+  }
+
+  body.letter-preview-mode[data-letter-paper="f4"] .letter-a4 {
+    max-height: 322mm !important;
+    padding: 16mm 18mm !important;
+    font-size: 10pt !important;
+    line-height: 1.56 !important;
+  }
+
+  body.letter-preview-mode[data-letter-paper="letter"] .letter-a4 {
+    max-height: 270mm !important;
+    padding: 11mm 16mm !important;
+    font-size: 9.2pt !important;
+    line-height: 1.42 !important;
   }
 
   body:not(.letter-preview-mode) .letter-print-sheet {
