@@ -1,688 +1,1059 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhamad Yusup Permana | IT Specialist & Public Sector System Analyst</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhamad Yusup Permana | IT &amp; Public Sector System Analyst</title>
+  <meta name="description" content="Portofolio Muhamad Yusup Permana — Spesialis IT, Optimasi Query MySQL, Akuntansi Sektor Publik, dan Implementasi Sistem Pemerintah Daerah (SIMAKDA, SIMBAKDA, SIMBLUD, SIAPBOS).">
+  <meta name="author" content="Muhamad Yusup Permana">
+  <meta name="theme-color" content="#070b12">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            900: '#064e3b',
-                            dark: '#080C14',
-                            card: '#0F172A',
-                            cardLight: '#1E293B',
-                            border: '#1E293B',
-                            accent: '#06B6D4'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace']
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite'
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-12px)' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Open Graph / GitHub Pages -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yusuppermana.github.io/yusuppermana/">
+  <meta property="og:title" content="Muhamad Yusup Permana | IT &amp; Public Sector System Analyst">
+  <meta property="og:description" content="Portofolio profesional &amp; CV cetak: Spesialis MySQL Query Optimization, Sistem Aplikasi Pemda (SIMAKDA, SIMBAKDA, SIMBLUD, SIAPBOS), dan Audit Support BPK.">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Inline SVG Favicon (Zero External Request) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800' font-size='24'%3EYP%3C/text%3E%3C/svg%3E">
 
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #080C14;
-            color: #F3F4F6;
-            overflow-x: hidden;
-        }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #080C14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #10b981;
-            border-radius: 4px;
-        }
-
-        /* Glassmorphism Header & Card */
-        .glass-nav {
-            background: rgba(8, 12, 20, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(30, 41, 59, 0.8);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glass-card:hover {
-            border-color: rgba(16, 185, 129, 0.5);
-            box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.2);
-            transform: translateY(-4px);
-        }
-
-        /* Glow effects */
-        .glow-emerald {
-            box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.35);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #06B6D4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        }
-
-        /* Cyber grid background */
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        }
-    </style>
+  <!-- Main & Print Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="antialiased selection:bg-brand-500 selection:text-white bg-grid">
+<body data-cv-version="classic">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- NAVBAR -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-brand-border/60 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 font-bold text-xl group-hover:scale-105 transition-transform glow-emerald">
-                    YP
-                </div>
-                <div>
-                    <span class="font-extrabold text-lg text-white block leading-tight tracking-tight">Muhamad Yusup Permana</span>
-                    <span class="text-xs text-brand-400 font-medium block">IT & Public Sector System Analyst</span>
-                </div>
-            </a>
+  <!-- =====================================================================
+       WEB PORTFOLIO SHELL (Hidden automatically in CV Print / Preview Mode)
+       ===================================================================== -->
+  <div class="web-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Beranda Muhamad Yusup Permana">
+          <span class="brand-mark" aria-hidden="true">YP</span>
+          <span class="brand-text">
+            <span class="brand-name">Muhamad Yusup Permana</span>
+            <span class="brand-role" data-i18n="brandRole">IT &amp; Public Sector System Analyst</span>
+          </span>
+        </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-300">
-                <a href="#about" class="hover:text-brand-400 transition-colors">Tentang</a>
-                <a href="#projects" class="hover:text-brand-400 transition-colors">Projek Pemda</a>
-                <a href="#skills" class="hover:text-brand-400 transition-colors">Keahlian</a>
-                <a href="#experience" class="hover:text-brand-400 transition-colors">Pengalaman</a>
-                <a href="#contact" class="hover:text-brand-400 transition-colors">Kontak</a>
-            </nav>
+        <nav class="nav-links" aria-label="Navigasi Utama">
+          <a href="#about" class="nav-link" data-i18n="navAbout">Tentang</a>
+          <a href="#workbench" class="nav-link" data-i18n="navWorkbench">Sistem &amp; SQL</a>
+          <a href="#projects" class="nav-link" data-i18n="navProjects">Projek Pemda</a>
+          <a href="#skills" class="nav-link" data-i18n="navSkills">Keahlian</a>
+          <a href="#experience" class="nav-link" data-i18n="navExp">Pengalaman</a>
+          <a href="#contact" class="nav-link" data-i18n="navContact">Kontak</a>
+        </nav>
 
-            <div class="hidden md:flex items-center gap-4">
-                <a href="https://wa.me/6281271488583" target="_blank" class="px-5 py-2.5 rounded-xl gradient-bg hover:opacity-90 text-white font-bold text-sm transition-all shadow-lg shadow-brand-500/25 hover:scale-105 flex items-center gap-2">
-                    <i class="fab fa-whatsapp text-lg"></i> WhatsApp Saya
-                </a>
-            </div>
-
-            <!-- Mobile Menu Button -->
-            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white text-2xl focus:outline-none">
-                <i class="fas fa-bars"></i>
-            </button>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="lang-toggle" title="Ganti Bahasa / Switch Language" aria-label="Switch Language">
+            ID
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" title="Ubah Tema Gelap / Terang" aria-label="Toggle Color Theme">
+            <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" class="btn btn-cv desktop-only-btn" id="open-cv-preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span data-i18n="btnPrintMode">Mode Cetak CV</span>
+          </button>
+          <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
         </div>
-
-        <!-- Mobile Menu Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-b border-brand-border px-6 py-6 space-y-4 backdrop-blur-xl">
-            <a href="#about" class="block text-gray-300 hover:text-brand-400 font-semibold text-base">Tentang</a>
-            <a href="#projects" class="block text-gray-300 hover:text-brand-400 font-semibold text-base">Projek Pemda</a>
-            <a href="#skills" class="block text-gray-300 hover:text-brand-400 font-semibold text-base">Keahlian</a>
-            <a href="#experience" class="block text-gray-300 hover:text-brand-400 font-semibold text-base">Pengalaman</a>
-            <a href="#contact" class="block text-gray-300 hover:text-brand-400 font-semibold text-base">Kontak</a>
-            <a href="https://wa.me/6281271488583" target="_blank" class="w-full text-center py-3 rounded-xl gradient-bg text-white font-bold flex items-center justify-center gap-2">
-                <i class="fab fa-whatsapp text-lg"></i> Hubungi WhatsApp
-            </a>
-        </div>
+      </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="pt-36 pb-20 md:pt-48 md:pb-32 relative overflow-hidden">
-        <!-- Floating Neon Ambient Circles -->
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/15 blur-[120px] rounded-full pointer-events-none animate-pulse-slow"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-accent/10 blur-[120px] rounded-full pointer-events-none animate-pulse-slow"></div>
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Navigasi Mobile">
+      <a href="#about" class="nav-link" data-i18n="navAbout">Tentang</a>
+      <a href="#workbench" class="nav-link" data-i18n="navWorkbench">Sistem &amp; SQL</a>
+      <a href="#projects" class="nav-link" data-i18n="navProjects">Projek Pemda</a>
+      <a href="#skills" class="nav-link" data-i18n="navSkills">Keahlian</a>
+      <a href="#experience" class="nav-link" data-i18n="navExp">Pengalaman</a>
+      <a href="#contact" class="nav-link" data-i18n="navContact">Kontak</a>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-cv" id="mobile-cv-preview" data-i18n="btnPrintMode">Mode Cetak CV</button>
+        <a href="https://wa.me/6281271488583" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp</a>
+      </div>
+    </nav>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid md:grid-cols-12 gap-12 items-center">
-                
-                <div class="md:col-span-7 space-y-6 text-center md:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs sm:text-sm font-bold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-400 animate-ping"></span>
-                        Implementor Projek SIMAKDA, SIMBAKDA, SIMBLUD & SIAPBOS
-                    </div>
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
-                        Muhamad Yusup <br/><span class="gradient-text">Permana</span>
-                    </h1>
+        <div class="container hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="heroBadge">Spesialis Aplikasi Pemerintah Daerah (Kabupaten/Kota)</span>
+            </div>
 
-                    <p class="text-lg sm:text-xl text-gray-300 font-normal leading-relaxed">
-                        Spesialis <strong class="text-white font-semibold">Pengolahan Data & Optimasi Database MySQL</strong> dengan rekam jejak mengawal sistem aplikasi pemerintah daerah di <strong class="text-white font-semibold">Kabupaten Sinjai, Jeneponto, dan Enrekang</strong>.
+            <h1 class="hero-title">
+              Muhamad Yusup <span class="gradient-text">Permana</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Profesional Teknologi Informasi dengan pengalaman lebih dari <strong>10 tahun</strong> dalam pengolahan data &amp; <strong>optimasi query MySQL</strong>, analisis alur aplikasi sektor publik, serta pendampingan <strong>pemeriksaan data audit BPK</strong>.
+            </p>
+
+            <div class="hero-regions" aria-label="Wilayah Implementasi Projek">
+              <span class="chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Kab. Sinjai
+              </span>
+              <span class="chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Kab. Jeneponto
+              </span>
+              <span class="chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Kab. Enrekang
+              </span>
+              <span class="chip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 10 5H2Z"/></svg>
+                Bogor, Jawa Barat
+              </span>
+            </div>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects">Eksplorasi 5 Projek Pemda</a>
+              <button type="button" class="btn btn-cv" id="hero-cv-preview">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="ctaPrintCv">Pratinjau &amp; Cetak CV</span>
+              </button>
+              <a href="https://wa.me/6281271488583" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                WhatsApp
+              </a>
+            </div>
+
+            <div class="hero-quick-contact">
+              <button type="button" class="copy-trigger" data-copy="yusuppermana52@gmail.com" title="Klik untuk menyalin email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>yusuppermana52@gmail.com</span>
+              </button>
+              <button type="button" class="copy-trigger" data-copy="+6281271488583" title="Klik untuk menyalin nomor telepon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>+62 812-7148-8583</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Executive Profile Card -->
+          <aside class="profile-card" aria-label="Ringkasan Profil Eksekutif">
+            <div class="profile-top">
+              <div class="avatar-monogram" aria-hidden="true">MYP</div>
+              <div class="profile-meta">
+                <h2>Muhamad Yusup Permana</h2>
+                <p data-i18n="cardRole">Supervisor 2 &amp; System Analyst</p>
+              </div>
+            </div>
+
+            <div class="profile-specs">
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="specFocusLabel">Spesialisasi</span>
+                <span class="spec-value" data-i18n="specFocusVal">Aplikasi Pemda &amp; MySQL</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="specExpLabel">Pengalaman</span>
+                <span class="spec-value" data-i18n="specExpVal">2014 – 2026 (10+ Thn)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="specSysLabel">Sistem</span>
+                <span class="spec-value">SIMAKDA · SIMBAKDA · SIMBLUD · SIAPBOS</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="specEduLabel">Pendidikan</span>
+                <span class="spec-value">D3 Keuangan &amp; Perbankan (UIKA)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label" data-i18n="specAuditLabel">Kepatuhan</span>
+                <span class="spec-value" data-i18n="specAuditVal">Sistem Pemda &amp; Audit BPK</span>
+              </div>
+            </div>
+
+            <div class="profile-card-footer">
+              <button type="button" class="btn btn-primary" id="direct-print-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                <span data-i18n="btnQuickPrint">Cetak CV</span>
+              </button>
+              <a href="https://github.com/yusuppermana" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- METRICS BAR -->
+      <section class="metrics-bar" aria-label="Ringkasan Pencapaian">
+        <div class="container metrics-grid">
+          <div class="metric-item reveal">
+            <div class="metric-value gradient-text">10+</div>
+            <div class="metric-label" data-i18n="metricYears">Tahun Pengalaman IT &amp; Keuangan Pemda</div>
+          </div>
+          <div class="metric-item reveal">
+            <div class="metric-value gradient-text">5</div>
+            <div class="metric-label" data-i18n="metricSystems">Sistem Daerah (SIMAKDA, SIMBAKDA, SIMBLUD, SIAPBOS)</div>
+          </div>
+          <div class="metric-item reveal">
+            <div class="metric-value gradient-text">3</div>
+            <div class="metric-label" data-i18n="metricRegions">Wilayah Kabupaten (Sinjai, Jeneponto, Enrekang)</div>
+          </div>
+          <div class="metric-item reveal">
+            <div class="metric-value gradient-text">BPK</div>
+            <div class="metric-label" data-i18n="metricAudit">Pengorganisasian &amp; Pendampingan Data Audit</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <span class="eyebrow" data-i18n="aboutEyebrow">Profil Profesional</span>
+            <h2 class="section-title" data-i18n="aboutTitle">Menjembatani Kebutuhan Teknis Software &amp; Akuntansi Sektor Publik</h2>
+            <p class="section-desc" data-i18n="aboutDesc">
+              Kombinasi penguasaan teknis basis data MySQL dan pemahaman regulasi keuangan daerah memungkinkan penyusunan sistem aplikasi yang akurat, cepat, dan siap diperiksa auditor.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              </div>
+              <h3 data-i18n="pillar1Title">Pengolahan Data &amp; Optimasi MySQL</h3>
+              <p data-i18n="pillar1Desc">
+                Penyusunan query kompleks, indexing, dan optimasi performa database MySQL untuk kebutuhan analisis transaksi besar dan sistem pelaporan (Reporting System) yang responsif.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+              </div>
+              <h3 data-i18n="pillar2Title">Alur Sistem &amp; Koordinasi Developer</h3>
+              <p data-i18n="pillar2Desc">
+                Menerjemahkan aturan akuntansi pemerintah daerah menjadi alur perangkat lunak yang efisien bersama tim programmer, termasuk identifikasi serta penyelesaian masalah aplikasi.
+              </p>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3 data-i18n="pillar3Title">Akuntansi Publik &amp; Audit Support BPK</h3>
+              <p data-i18n="pillar3Desc">
+                Berpengalaman berinteraksi langsung dengan auditor dalam pemeriksaan data, memelihara keakuratan catatan keuangan, dan mengorganisir data untuk audit Badan Pemeriksa Keuangan (BPK).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE SYSTEM BRIDGE WORKBENCH -->
+      <section id="workbench" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow" data-i18n="wbEyebrow">Simulasi Teknis</span>
+            <h2 class="section-title" data-i18n="wbTitle">Bagaimana Sistem &amp; Data Dikelola di Lapangan</h2>
+            <p class="section-desc" data-i18n="wbDesc">
+              Pilih skenario di bawah untuk melihat pendekatan teknis pada optimasi query MySQL, alur BLUD dengan Sistem Informasi Pemerintah Daerah, dan kesiapan data audit BPK.
+            </p>
+          </div>
+
+          <div class="workbench reveal">
+            <div class="workbench-tabs" role="tablist" aria-label="Skenario Teknis">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-sql" id="tab-sql" data-tab="sql">
+                <span>01. Optimasi Query MySQL</span>
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-pemda" id="tab-pemda" data-tab="pemda">
+                <span data-i18n="tabPemda">02. Alur BLUD &amp; Sistem Pemda</span>
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-bpk" id="tab-bpk" data-tab="bpk">
+                <span data-i18n="tabBpk">03. Kesiapan Audit BPK</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: SQL Optimization -->
+            <div class="tab-panel active" id="panel-sql" role="tabpanel" aria-labelledby="tab-sql">
+              <div class="sql-grid">
+                <div class="code-window">
+                  <div class="code-header">
+                    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span>reporting_realisasi_skpd.sql</span>
+                  </div>
+                  <pre class="code-body"><code><span class="cm">-- Optimasi Query Pelaporan Realisasi Anggaran (SIMAKDA)</span>
+<span class="kw">CREATE INDEX</span> idx_jurnal_periode_skpd
+  <span class="kw">ON</span> transaksi_jurnal (tahun_anggaran, id_skpd, kode_rekening);
+
+<span class="kw">SELECT</span>
+  s.kode_skpd,
+  s.nama_skpd,
+  <span class="fn">SUM</span>(j.nilai_debet)  <span class="kw">AS</span> total_debet,
+  <span class="fn">SUM</span>(j.nilai_kredit) <span class="kw">AS</span> total_kredit
+<span class="kw">FROM</span> transaksi_jurnal j
+<span class="kw">INNER JOIN</span> master_skpd s <span class="kw">ON</span> s.id_skpd = j.id_skpd
+<span class="kw">WHERE</span> j.tahun_anggaran = <span class="str">'2025'</span>
+  <span class="kw">AND</span> j.status_validasi = <span class="str">'POSTED'</span>
+<span class="kw">GROUP BY</span> s.kode_skpd, s.nama_skpd
+<span class="kw">ORDER BY</span> s.kode_skpd <span class="kw">ASC</span>;</code></pre>
+                </div>
+
+                <div class="benchmark-box">
+                  <div>
+                    <h3 style="font-size:1.05rem; margin-bottom:0.4rem;" data-i18n="sqlSimTitle">Simulasi Dampak Indexing &amp; Penyusunan Query</h3>
+                    <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1.1rem;" data-i18n="sqlSimDesc">
+                      Menghindari full-table scan dan subquery berulang saat menarik laporan keuangan konsolidasi lintas SKPD.
                     </p>
 
-                    <!-- Region Badges -->
-                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
-                        <span class="px-3 py-1 rounded-lg bg-brand-dark border border-brand-border text-xs text-gray-300 flex items-center gap-1.5 font-semibold">
-                            <i class="fas fa-location-dot text-brand-400"></i> Kab. Sinjai
-                        </span>
-                        <span class="px-3 py-1 rounded-lg bg-brand-dark border border-brand-border text-xs text-gray-300 flex items-center gap-1.5 font-semibold">
-                            <i class="fas fa-location-dot text-brand-400"></i> Kab. Jeneponto
-                        </span>
-                        <span class="px-3 py-1 rounded-lg bg-brand-dark border border-brand-border text-xs text-gray-300 flex items-center gap-1.5 font-semibold">
-                            <i class="fas fa-location-dot text-brand-400"></i> Kab. Enrekang
-                        </span>
+                    <div class="meter-row">
+                      <div class="meter-head">
+                        <span data-i18n="sqlBeforeLabel">Sebelum Optimasi (Full Scan + Subquery)</span>
+                        <span id="sql-before-time">4.82 s</span>
+                      </div>
+                      <div class="meter-track">
+                        <div class="meter-fill meter-slow" id="sql-before-bar" style="width: 90%;"></div>
+                      </div>
                     </div>
 
-                    <div class="pt-4 flex flex-wrap items-center justify-center md:justify-start gap-4">
-                        <a href="https://wa.me/6281271488583" target="_blank" class="px-8 py-4 rounded-xl gradient-bg hover:opacity-95 text-white font-bold text-base transition-all shadow-xl shadow-brand-500/30 hover:-translate-y-1 flex items-center gap-3">
-                            <i class="fab fa-whatsapp text-xl"></i> Konsultasi via WhatsApp
-                        </a>
-                        <a href="#projects" class="px-8 py-4 rounded-xl glass-card text-gray-200 hover:text-white font-bold text-base transition-all hover:-translate-y-1 flex items-center gap-3">
-                            <i class="fas fa-layer-group text-xl text-brand-400"></i> Lihat Projek Pemda
-                        </a>
+                    <div class="meter-row">
+                      <div class="meter-head">
+                        <span data-i18n="sqlAfterLabel">Sesudah Optimasi (Composite Index + JOIN)</span>
+                        <span id="sql-after-time" style="color:var(--accent-primary);">0.14 s</span>
+                      </div>
+                      <div class="meter-track">
+                        <div class="meter-fill meter-fast" id="sql-after-bar" style="width: 12%;"></div>
+                      </div>
                     </div>
+                  </div>
+
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                    <span id="sql-sim-status" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--accent-primary);">
+                      Status: Index aktif &amp; siap untuk pelaporan
+                    </span>
+                    <button type="button" class="btn btn-cv" id="run-sql-sim">
+                      <span data-i18n="btnRunSim">Jalankan Simulasi</span>
+                    </button>
+                  </div>
                 </div>
-
-                <!-- Stylish Visual Card -->
-                <div class="md:col-span-5 flex justify-center">
-                    <div class="relative w-80 h-96 sm:w-96 sm:h-[430px] rounded-3xl p-1 bg-gradient-to-br from-brand-500 via-brand-accent to-purple-600 shadow-2xl animate-float">
-                        <div class="w-full h-full bg-brand-card/95 rounded-[22px] p-8 flex flex-col justify-between relative overflow-hidden backdrop-blur-2xl">
-                            <!-- Background Watermark -->
-                            <i class="fas fa-landmark absolute -bottom-10 -right-10 text-9xl text-brand-500/5 pointer-events-none"></i>
-                            
-                            <div class="space-y-4">
-                                <div class="w-16 h-16 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 text-3xl glow-emerald">
-                                    <i class="fas fa-user-shield"></i>
-                                </div>
-                                <h3 class="text-2xl font-bold text-white">Muhamad Yusup Permana</h3>
-                                <p class="text-xs text-brand-400 font-semibold uppercase tracking-wider">Supervisor & Systems Analyst</p>
-                            </div>
-
-                            <div class="space-y-3 pt-6 border-t border-brand-border">
-                                <div class="flex items-center justify-between text-xs text-gray-300">
-                                    <span><i class="fas fa-database text-brand-400 mr-2"></i>Database</span>
-                                    <span class="font-mono text-brand-400 font-bold">MySQL Expert</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs text-gray-300">
-                                    <span><i class="fas fa-diagram-project text-brand-400 mr-2"></i>Sistem Pemda</span>
-                                    <span class="font-semibold text-gray-200">SIMAKDA / SIMBAKDA</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs text-gray-300">
-                                    <span><i class="fas fa-hospital text-brand-400 mr-2"></i>BLUD & BOS</span>
-                                    <span class="font-semibold text-gray-200">SIMBLUD / SIAPBOS</span>
-                                </div>
-                            </div>
-
-                            <div class="pt-4 text-center">
-                                <span class="inline-block px-4 py-1.5 rounded-full bg-brand-dark border border-brand-border text-xs text-gray-400">
-                                    📍 Dramaga, Bogor, Jawa Barat
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+              </div>
             </div>
+
+            <!-- Panel 2: Regional System Flow -->
+            <div class="tab-panel" id="panel-pemda" role="tabpanel" aria-labelledby="tab-pemda">
+              <div class="pipeline">
+                <div class="pipeline-step">
+                  <div class="step-num">TAHAP 01</div>
+                  <h4 data-i18n="pipe1Title">Operasional Unit BLUD</h4>
+                  <p data-i18n="pipe1Desc">Pencatatan pendapatan &amp; belanja harian pada RSUD serta Puskesmas melalui aplikasi web SIMBLUD.</p>
+                </div>
+                <div class="pipeline-step">
+                  <div class="step-num">TAHAP 02</div>
+                  <h4 data-i18n="pipe2Title">Pemetaan Kode Rekening</h4>
+                  <p data-i18n="pipe2Desc">Penyelarasan kode rekening akuntansi BLUD dengan klasifikasi belanja &amp; pendapatan daerah terbaru.</p>
+                </div>
+                <div class="pipeline-step">
+                  <div class="step-num">TAHAP 03</div>
+                  <h4 data-i18n="pipe3Title">Validasi &amp; Rekonsiliasi</h4>
+                  <p data-i18n="pipe3Desc">Pengecekan kesesuaian saldo melalui query MySQL dan rekonsiliasi Excel sebelum pelaporan konsolidasi.</p>
+                </div>
+                <div class="pipeline-step">
+                  <div class="step-num">TAHAP 04</div>
+                  <h4 data-i18n="pipe4Title">Sinkronisasi Sistem Pemda</h4>
+                  <p data-i18n="pipe4Desc">Alur pelaporan terstruktur dan terintegrasi dengan Sistem Informasi Pemerintah Daerah (Kab. Sinjai &amp; Jeneponto).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: BPK Audit Support -->
+            <div class="tab-panel" id="panel-bpk" role="tabpanel" aria-labelledby="tab-bpk">
+              <div class="audit-list">
+                <div class="audit-item">
+                  <span class="audit-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong style="display:block; font-size:0.95rem; margin-bottom:0.2rem;" data-i18n="audit1Title">Pengorganisasian Data Pemeriksaan BPK</strong>
+                    <span style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="audit1Desc">Menyiapkan data transaksi anggaran, realisasi, serta daftar aset daerah agar mudah ditelusuri auditor.</span>
+                  </div>
+                </div>
+                <div class="audit-item">
+                  <span class="audit-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong style="display:block; font-size:0.95rem; margin-bottom:0.2rem;" data-i18n="audit2Title">Verifikasi Selisih &amp; Rekonsiliasi</strong>
+                    <span style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="audit2Desc">Menelusuri ketidaksesuaian catatan antar modul aplikasi menggunakan analisis query MySQL dan Excel.</span>
+                  </div>
+                </div>
+                <div class="audit-item">
+                  <span class="audit-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong style="display:block; font-size:0.95rem; margin-bottom:0.2rem;" data-i18n="audit3Title">Kepatuhan Alur Aplikasi &amp; Regulasi</strong>
+                    <span style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="audit3Desc">Memastikan alur kerja aplikasi dan output laporan mengikuti standar akuntansi sektor publik yang berlaku.</span>
+                  </div>
+                </div>
+                <div class="audit-item">
+                  <span class="audit-check" aria-hidden="true">✓</span>
+                  <div>
+                    <strong style="display:block; font-size:0.95rem; margin-bottom:0.2rem;" data-i18n="audit4Title">Komunikasi Langsung dengan Auditor &amp; Developer</strong>
+                    <span style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="audit4Desc">Menjelaskan alur data kepada auditor sekaligus mengkoordinasikan perbaikan teknis dengan tim programmer.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- KEY HIGHLIGHT STATS -->
-    <section class="py-12 bg-brand-dark/80 border-y border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="glass-card p-6 rounded-2xl text-center">
-                    <h3 class="text-4xl font-extrabold text-white mb-1"><span class="gradient-text">5+</span></h3>
-                    <p class="text-xs text-gray-400 font-medium">Sistem Utama Pemda</p>
-                </div>
-                <div class="glass-card p-6 rounded-2xl text-center">
-                    <h3 class="text-4xl font-extrabold text-white mb-1"><span class="gradient-text">3</span></h3>
-                    <p class="text-xs text-gray-400 font-medium">Kabupaten (Sinjai, Jeneponto, Enrekang)</p>
-                </div>
-                <div class="glass-card p-6 rounded-2xl text-center">
-                    <h3 class="text-4xl font-extrabold text-white mb-1"><span class="gradient-text">SIPD</span></h3>
-                    <p class="text-xs text-gray-400 font-medium">Integrasi Sistem Pemda</p>
-                </div>
-                <div class="glass-card p-6 rounded-2xl text-center">
-                    <h3 class="text-4xl font-extrabold text-white mb-1"><span class="gradient-text">BPK</span></h3>
-                    <p class="text-xs text-gray-400 font-medium">Kesiapan Audit Data</p>
-                </div>
+      <!-- PROJECTS EXPLORER -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow" data-i18n="projEyebrow">Portofolio Sistem Daerah</span>
+            <h2 class="section-title" data-i18n="projTitle">Projek Aplikasi Pemerintah Daerah yang Ditangani</h2>
+            <p class="section-desc" data-i18n="projDesc">
+              Filter berdasarkan wilayah kabupaten atau bidang sistem, lalu klik kartu projek untuk melihat detail teknis &amp; perannya.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal">
+            <div class="filter-pills" role="group" aria-label="Filter Projek Pemda">
+              <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">Semua (5)</button>
+              <button type="button" class="filter-btn" data-filter="sinjai">Kab. Sinjai</button>
+              <button type="button" class="filter-btn" data-filter="jeneponto">Kab. Jeneponto</button>
+              <button type="button" class="filter-btn" data-filter="enrekang">Kab. Enrekang</button>
+              <button type="button" class="filter-btn" data-filter="blud" data-i18n="filterBlud">BLUD &amp; Kesehatan</button>
             </div>
+            <span class="project-count" id="project-count">Menampilkan 5 dari 5 projek</span>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
+            <!-- SIMAKDA -->
+            <article class="project-card reveal" data-tags="all sinjai jeneponto enrekang keuangan">
+              <div>
+                <div class="project-top">
+                  <span class="project-code">SIMAKDA</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-primary);" aria-hidden="true"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3 class="project-title">SIMAKDA</h3>
+                <p class="project-subtitle">Sistem Informasi Manajemen Anggaran &amp; Akuntansi Keuangan Daerah</p>
+                <p class="project-desc" data-i18n="projSimakdaDesc">
+                  Sistem pengelolaan anggaran, penatausahaan keuangan, integrasi proses akuntansi, dan penyusunan laporan keuangan pemerintah daerah.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="region-tags">
+                  <span class="region-tag">Kab. Jeneponto</span>
+                  <span class="region-tag">Kab. Sinjai</span>
+                  <span class="region-tag">Kab. Enrekang</span>
+                </div>
+                <button type="button" class="detail-link" data-project="simakda">
+                  <span data-i18n="btnProjectDetail">Lihat Detail Projek</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- SIMBAKDA -->
+            <article class="project-card reveal" data-tags="all sinjai enrekang aset">
+              <div>
+                <div class="project-top">
+                  <span class="project-code">SIMBAKDA</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-primary);" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                </div>
+                <h3 class="project-title">SIMBAKDA</h3>
+                <p class="project-subtitle">Sistem Informasi Manajemen Barang, Aset dan Kekayaan Daerah</p>
+                <p class="project-desc" data-i18n="projSimbakdaDesc">
+                  Pengelolaan inventarisasi barang milik daerah, pencatatan aset &amp; kekayaan daerah, serta rekonsiliasi data aset untuk audit BPK.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="region-tags">
+                  <span class="region-tag">Kab. Sinjai</span>
+                  <span class="region-tag">Kab. Enrekang</span>
+                </div>
+                <button type="button" class="detail-link" data-project="simbakda">
+                  <span data-i18n="btnProjectDetail">Lihat Detail Projek</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- SIMBLUD RSUD -->
+            <article class="project-card reveal" data-tags="all sinjai jeneponto blud">
+              <div>
+                <div class="project-top">
+                  <span class="project-code">SIMBLUD · RSUD</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-primary);" aria-hidden="true"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg>
+                </div>
+                <h3 class="project-title">SIMBLUD RSUD</h3>
+                <p class="project-subtitle">Sistem Informasi Manajemen BLUD berbasis Web</p>
+                <p class="project-desc" data-i18n="projBludRsudDesc">
+                  Aplikasi manajemen keuangan &amp; akuntansi Badan Layanan Umum Daerah (RSUD) berbasis web yang terintegrasi dengan Sistem Informasi Pemerintah Daerah.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="region-tags">
+                  <span class="region-tag">Kab. Sinjai</span>
+                  <span class="region-tag">Kab. Jeneponto</span>
+                </div>
+                <button type="button" class="detail-link" data-project="simblud-rsud">
+                  <span data-i18n="btnProjectDetail">Lihat Detail Projek</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- SIMBLUD PUSKESMAS -->
+            <article class="project-card reveal" data-tags="all sinjai blud">
+              <div>
+                <div class="project-top">
+                  <span class="project-code">SIMBLUD · PUSKESMAS</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-primary);" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+                </div>
+                <h3 class="project-title">SIMBLUD PUSKESMAS</h3>
+                <p class="project-subtitle">Sistem Informasi Manajemen BLUD berbasis Web</p>
+                <p class="project-desc" data-i18n="projBludPkmDesc">
+                  Sistem pengelolaan anggaran, akuntansi, dan pelaporan BLUD tingkat Puskesmas berbasis web yang terintegrasi dengan Sistem Informasi Pemerintah Daerah.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="region-tags">
+                  <span class="region-tag">Kab. Sinjai</span>
+                </div>
+                <button type="button" class="detail-link" data-project="simblud-puskesmas">
+                  <span data-i18n="btnProjectDetail">Lihat Detail Projek</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- SIAPBOS -->
+            <article class="project-card reveal" data-tags="all sinjai pendidikan">
+              <div>
+                <div class="project-top">
+                  <span class="project-code">SIAPBOS</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-primary);" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <h3 class="project-title">SIAPBOS</h3>
+                <p class="project-subtitle">Sistem Informasi Administrasi Pengelolaan Dana BOS</p>
+                <p class="project-desc" data-i18n="projSiapbosDesc">
+                  Sistem administrasi perencanaan, penatausahaan, dan pertanggungjawaban pengelolaan Dana Bantuan Operasional Sekolah (BOS) tingkat daerah.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="region-tags">
+                  <span class="region-tag">Kab. Sinjai</span>
+                </div>
+                <button type="button" class="detail-link" data-project="siapbos">
+                  <span data-i18n="btnProjectDetail">Lihat Detail Projek</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- FEATURED PROJECTS SECTION -->
-    <section id="projects" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
-                <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider">
-                    Portofolio Projek
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Sistem Aplikasi Pemda yang Ditangani</h2>
-                <p class="text-gray-400 text-sm">Pengalaman mengawal perancangan alur, optimasi database, integrasi sistem, dan persiapan audit di berbagai pemerintah daerah.</p>
+      <!-- SKILLS, TOOLS & EDUCATION -->
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow" data-i18n="skillsEyebrow">Kompetensi &amp; Pendidikan</span>
+            <h2 class="section-title" data-i18n="skillsTitle">Keahlian Inti, Perangkat Teknis &amp; Latar Akademik</h2>
+          </div>
+
+          <div class="skills-layout">
+            <div class="skill-bars reveal">
+              <div class="skill-bar-card">
+                <div class="skill-bar-top">
+                  <span>MySQL, SQLyog &amp; Query Optimization</span>
+                  <span data-i18n="skillLevelCore">Keahlian Inti</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill meter-fast" style="width: 95%;"></div></div>
+                <p class="skill-bar-note" data-i18n="skillNote1">Penyusunan query, indexing, SQLyog, MS SQL Server, troubleshooting selisih data, dan optimasi laporan.</p>
+              </div>
+
+              <div class="skill-bar-card">
+                <div class="skill-bar-top">
+                  <span>Data Processing &amp; Reporting System</span>
+                  <span data-i18n="skillLevelCore">Keahlian Inti</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill meter-fast" style="width: 92%;"></div></div>
+                <p class="skill-bar-note" data-i18n="skillNote2">Analisis transaksi APBD/BLUD/BOS, ekstraksi &amp; migrasi data, serta format pelaporan pemerintah.</p>
+              </div>
+
+              <div class="skill-bar-card">
+                <div class="skill-bar-top">
+                  <span data-i18n="skillPublicAcct">Akuntansi Publik &amp; Audit Support (BPK)</span>
+                  <span data-i18n="skillLevelCore">Keahlian Inti</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill meter-fast" style="width: 94%;"></div></div>
+                <p class="skill-bar-note" data-i18n="skillNote3">Kepatuhan standar akuntansi sektor publik, bimbingan teknis operator, serta pendampingan audit BPK.</p>
+              </div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Project 1: SIMAKDA -->
-                <div class="glass-card p-8 rounded-3xl space-y-6 flex flex-col justify-between relative group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-3xl">
-                                <i class="fas fa-calculator"></i>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-xs text-gray-400 font-mono">SIMAKDA</span>
-                        </div>
-                        
-                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                            SIMAKDA
-                        </h3>
-                        <p class="text-xs font-semibold text-brand-400">Sistem Informasi Manajemen Anggaran & Akuntansi Keuangan Daerah</p>
-                        
-                        <p class="text-sm text-gray-400 leading-relaxed">
-                            Mengelola perencanaan anggaran, penatausahaan transaksi keuangan daerah, serta penyusunan laporan keuangan pemerintah daerah yang akurat dan patuh regulasi.
-                        </p>
-                    </div>
-
-                    <div class="pt-6 border-t border-brand-border/80 space-y-3">
-                        <span class="text-xs font-bold text-gray-300 block">Wilayah Implementasi:</span>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Sinjai</span>
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Jeneponto</span>
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Enrekang</span>
-                        </div>
-                    </div>
+            <div class="tools-panel reveal">
+              <div class="card">
+                <h3 data-i18n="toolsTitle">Tools &amp; Teknologi</h3>
+                <div class="tool-tags" style="margin-top:0.85rem;">
+                  <span class="tool-pill">MySQL</span>
+                  <span class="tool-pill">SQLyog</span>
+                  <span class="tool-pill">MS SQL Server</span>
+                  <span class="tool-pill">PHP / CodeIgniter</span>
+                  <span class="tool-pill">HTML &amp; CSS</span>
+                  <span class="tool-pill">Microsoft Excel</span>
                 </div>
+              </div>
 
-                <!-- Project 2: SIMBAKDA -->
-                <div class="glass-card p-8 rounded-3xl space-y-6 flex flex-col justify-between relative group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-3xl">
-                                <i class="fas fa-boxes-stacked"></i>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-xs text-gray-400 font-mono">SIMBAKDA</span>
-                        </div>
-                        
-                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                            SIMBAKDA
-                        </h3>
-                        <p class="text-xs font-semibold text-blue-400">Sistem Informasi Manajemen Barang, Aset & Kekayaan Daerah</p>
-                        
-                        <p class="text-sm text-gray-400 leading-relaxed">
-                            Manajemen inventarisasi aset tetap daerah, penyusunan KIB (Kartu Inventaris Barang), pencatatan barang daerah, serta persiapan rekonsiliasi audit BPK.
-                        </p>
-                    </div>
-
-                    <div class="pt-6 border-t border-brand-border/80 space-y-3">
-                        <span class="text-xs font-bold text-gray-300 block">Wilayah Implementasi:</span>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Sinjai</span>
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Enrekang</span>
-                        </div>
-                    </div>
+              <div class="card">
+                <h3 data-i18n="eduTitle">Pendidikan &amp; Bahasa</h3>
+                <p style="font-weight:700; color:var(--text-primary); margin-top:0.35rem;">Universitas Ibn Khaldun Bogor</p>
+                <p style="font-size:0.88rem; color:var(--accent-primary); font-weight:600; margin-bottom:0.3rem;">Diploma 3 Keuangan dan Perbankan</p>
+                <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:0.85rem;" data-i18n="eduGpa">IPK: 3.19 (Sangat Memuaskan)</p>
+                <div class="region-tags">
+                  <span class="region-tag" data-i18n="langId">Bahasa Indonesia: Fasih</span>
+                  <span class="region-tag" data-i18n="langEn">Bahasa Inggris: Dasar</span>
                 </div>
-
-                <!-- Project 3: SIMBLUD RSUD -->
-                <div class="glass-card p-8 rounded-3xl space-y-6 flex flex-col justify-between relative group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-3xl">
-                                <i class="fas fa-hospital"></i>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-xs text-gray-400 font-mono">SIMBLUD RSUD</span>
-                        </div>
-                        
-                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                            SIMBLUD RSUD
-                        </h3>
-                        <p class="text-xs font-semibold text-purple-400">Sistem Informasi Manajemen BLUD Web Integrasi SIPD</p>
-                        
-                        <p class="text-sm text-gray-400 leading-relaxed">
-                            Pengelolaan operasional & transaksi keuangan Badan Layanan Umum Daerah (BLUD) Rumah Sakit yang terintegrasi langsung dengan Sistem Informasi Pemerintah Daerah.
-                        </p>
-                    </div>
-
-                    <div class="pt-6 border-t border-brand-border/80 space-y-3">
-                        <span class="text-xs font-bold text-gray-300 block">Wilayah Implementasi:</span>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Sinjai</span>
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Jeneponto</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4: SIMBLUD PUSKESMAS -->
-                <div class="glass-card p-8 rounded-3xl space-y-6 flex flex-col justify-between relative group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-3xl">
-                                <i class="fas fa-stethoscope"></i>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-xs text-gray-400 font-mono">SIMBLUD PUSKESMAS</span>
-                        </div>
-                        
-                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                            SIMBLUD PUSKESMAS
-                        </h3>
-                        <p class="text-xs font-semibold text-cyan-400">Sistem Informasi Manajemen BLUD Web Puskesmas</p>
-                        
-                        <p class="text-sm text-gray-400 leading-relaxed">
-                            Sistem akuntansi dan pengelolaan keuangan BLUD berbasis web untuk Fasilitas Kesehatan Tingkat Pertama (Puskesmas) yang terintegrasi dengan SIPD.
-                        </p>
-                    </div>
-
-                    <div class="pt-6 border-t border-brand-border/80 space-y-3">
-                        <span class="text-xs font-bold text-gray-300 block">Wilayah Implementasi:</span>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Sinjai</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 5: SIAPBOS -->
-                <div class="glass-card p-8 rounded-3xl space-y-6 flex flex-col justify-between relative group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-3xl">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-xs text-gray-400 font-mono">SIAPBOS</span>
-                        </div>
-                        
-                        <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">
-                            SIAPBOS
-                        </h3>
-                        <p class="text-xs font-semibold text-amber-400">Sistem Informasi Administrasi Pengelolaan Dana BOS</p>
-                        
-                        <p class="text-sm text-gray-400 leading-relaxed">
-                            Pengelolaan perencanaan, penganggaran, dan laporan pertanggungjawaban administrasi dana Bantuan Operasional Sekolah (BOS) tingkat daerah.
-                        </p>
-                    </div>
-
-                    <div class="pt-6 border-t border-brand-border/80 space-y-3">
-                        <span class="text-xs font-bold text-gray-300 block">Wilayah Implementasi:</span>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-brand-dark border border-brand-border text-xs text-gray-300">Kab. Sinjai</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Strategic Summary Card -->
-                <div class="glass-card p-8 rounded-3xl flex flex-col justify-between bg-gradient-to-br from-brand-card to-brand-900/40 border border-brand-500/30">
-                    <div class="space-y-4">
-                        <div class="w-14 h-14 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-3xl glow-emerald">
-                            <i class="fas fa-handshake-angle"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white">Butuh Implementasi / Optimasi Sistem Pemda?</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            Siap membantu instansi / tim pengembang software dalam merancang alur aplikasi, optimasi query MySQL, dan penyusunan data audit BPK.
-                        </p>
-                    </div>
-
-                    <div class="pt-6">
-                        <a href="https://wa.me/6281271488583" target="_blank" class="w-full py-3 rounded-xl gradient-bg text-white font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
-                            <i class="fab fa-whatsapp text-lg"></i> Diskusi Projek Sekarang
-                        </a>
-                    </div>
-                </div>
-
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="py-24 bg-brand-dark/40 border-y border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
-                <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider">
-                    Tentang Saya
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Integrasi Teknis Software & Akuntansi Publik</h2>
-            </div>
+      <!-- EXPERIENCE TIMELINE -->
+      <section id="experience" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow" data-i18n="expEyebrow">Rekam Jejak Karir</span>
+            <h2 class="section-title" data-i18n="expTitle">Pengalaman Kerja Profesional</h2>
+          </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                
-                <div class="glass-card p-8 rounded-3xl space-y-6">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 text-3xl">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">Database & Query Tuning</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">
-                        Pengalaman mendalam merancang, mengolah, dan melakukan optimasi query pada database MySQL untuk aplikasi berskala besar agar performa sistem tetap cepat dan responsif.
-                    </p>
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Supervisor 2</h3>
+                  <div class="timeline-company">CV. Tirta Mahardika Utama</div>
                 </div>
+                <span class="timeline-period" data-i18n="exp1Period">04 September 2021 – 11 Juni 2026</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li data-i18n="exp1B1">Mengkoordinasikan dengan tim programmer untuk mengidentifikasi dan menyelesaikan masalah yang muncul dalam aplikasi.</li>
+                <li data-i18n="exp1B2">Menyusun alur aplikasi yang efisien dan sesuai dengan peraturan yang berlaku.</li>
+                <li data-i18n="exp1B3">Menyiapkan dan mengorganisir data yang diperlukan untuk audit oleh Badan Pemeriksa Keuangan (BPK).</li>
+              </ul>
+            </article>
 
-                <div class="glass-card p-8 rounded-3xl space-y-6">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 text-3xl">
-                        <i class="fas fa-diagram-project"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">Alur Aplikasi Pemda</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">
-                        Mampu menyusun arsitektur alur kerja (*business process*) aplikasi yang efisien, patuh terhadap regulasi keuangan daerah, dan mudah dieksekusi oleh tim software developer.
-                    </p>
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role" data-i18n="exp2Role">Akuntan Keuangan</h3>
+                  <div class="timeline-company">Pemda PT. Murfa Surya Mahardhika</div>
                 </div>
-
-                <div class="glass-card p-8 rounded-3xl space-y-6">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 text-3xl">
-                        <i class="fas fa-file-shield"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">Audit Support (BPK)</h3>
-                    <p class="text-sm text-gray-400 leading-relaxed">
-                        Berinteraksi langsung dengan tim auditor BPK dalam proses pemeriksaan data transaksi keuangan, memastikan kelengkapan dokumen, dan validitas rekonsiliasi data.
-                    </p>
-                </div>
-
-            </div>
+                <span class="timeline-period" data-i18n="exp2Period">Juni 2014 – September 2020</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li data-i18n="exp2B1">Berkolaborasi dengan tim pengembang untuk memastikan pemahaman mendalam mengenai proses akuntansi, sehingga dapat diintegrasikan ke dalam perangkat lunak aplikasi secara efektif.</li>
+                <li data-i18n="exp2B2">Bertanggung jawab atas pemeliharaan dan analisis catatan keuangan untuk memastikan akurasi dan kepatuhan terhadap standar akuntansi yang berlaku.</li>
+              </ul>
+            </article>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
-                <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider">
-                    Tech Stack & Tools
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Keahlian & Ekosistem Kerja</h2>
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <span class="eyebrow" data-i18n="contactEyebrow">Kontak &amp; Kolaborasi</span>
+            <h2 class="section-title" data-i18n="contactTitle">Hubungi Saya</h2>
+            <p class="section-desc" data-i18n="contactDesc">
+              Terbuka untuk kolaborasi sistem informasi pemerintah daerah, optimasi database MySQL, analisis alur akuntansi aplikasi, dan dukungan data audit.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card reveal">
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:0.35rem;">WhatsApp / Telepon</h3>
+                <p class="contact-value">+62 812-7148-8583</p>
+              </div>
+              <div class="contact-actions">
+                <a href="https://wa.me/6281271488583" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">Chat WhatsApp</a>
+                <button type="button" class="btn btn-secondary copy-trigger" data-copy="+6281271488583" data-i18n="btnCopy">Salin</button>
+              </div>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-2xl shrink-0">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white text-base">MySQL Database</h4>
-                        <p class="text-xs text-gray-400 mt-1">Advanced Querying, Indexing, Data Analytics & Reporting</p>
-                    </div>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-2xl shrink-0">
-                        <i class="fab fa-php"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white text-base">PHP & Web Backend</h4>
-                        <p class="text-xs text-gray-400 mt-1">Logic Business Integration & Server Scripting</p>
-                    </div>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-2xl shrink-0">
-                        <i class="fab fa-html5"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white text-base">HTML5 & CSS3</h4>
-                        <p class="text-xs text-gray-400 mt-1">Frontend Interface Structure & Styling</p>
-                    </div>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl shrink-0">
-                        <i class="fas fa-building-columns"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white text-base">Akuntansi Sektor Publik</h4>
-                        <p class="text-xs text-gray-400 mt-1">Standar Akuntansi Pemerintah & Pelaporan Keuangan Pemda</p>
-                    </div>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center text-2xl shrink-0">
-                        <i class="fas fa-shield-halved"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white text-base">BPK Audit Support</h4>
-                        <p class="text-xs text-gray-400 mt-1">Pengorganisasian Data Transaksi & Verifikasi Dokumen Audit</p>
-                    </div>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 flex items-center justify-center text-2xl shrink-0">
-                        <i class="fas fa-file-excel"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-white text-base">Microsoft Excel</h4>
-                        <p class="text-xs text-gray-400 mt-1">Advanced Data Analysis & Financial Reconciliation</p>
-                    </div>
-                </div>
-
+            <div class="contact-card reveal">
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:0.35rem;">Email</h3>
+                <p class="contact-value">yusuppermana52@gmail.com</p>
+              </div>
+              <div class="contact-actions">
+                <a href="mailto:yusuppermana52@gmail.com" class="btn btn-primary" style="flex:1;" data-i18n="btnSendEmail">Kirim Email</a>
+                <button type="button" class="btn btn-secondary copy-trigger" data-copy="yusuppermana52@gmail.com" data-i18n="btnCopy">Salin</button>
+              </div>
             </div>
+
+            <div class="contact-card reveal">
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:0.35rem;" data-i18n="contactLocTitle">Domisili</h3>
+                <p style="font-size:0.86rem; color:var(--text-secondary);">
+                  Kp. Bojongsari, RT 004 RW 001, Desa Neglasari, Kec. Dramaga, Kab. Bogor (16680), Jawa Barat
+                </p>
+              </div>
+              <div class="contact-actions" style="flex-direction:column;">
+                <button type="button" class="btn btn-cv" id="footer-cv-classic" style="width:100%;" data-i18n="btnOpenClassic">Mode Cetak CV — Versi 1 (Sidebar 1 Hal)</button>
+                <button type="button" class="btn btn-secondary" id="footer-cv-ats" style="width:100%;" data-i18n="btnOpenAts">Mode Cetak CV — Versi 2 (Eksekutif ATS 2 Hal)</button>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- EXPERIENCE SECTION -->
-    <section id="experience" class="py-24 bg-brand-dark/60 border-y border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
-                <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider">
-                    Karir & Pengalaman
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Rekam Jejak Profesional</h2>
-            </div>
-
-            <div class="max-w-4xl mx-auto space-y-8">
-                
-                <!-- Job 1 -->
-                <div class="glass-card p-8 rounded-3xl space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/30 text-xs font-bold">
-                                Jan 2024 - Jun 2026
-                            </span>
-                            <h3 class="text-2xl font-bold text-white mt-2">Supervisor 2</h3>
-                            <p class="text-sm text-gray-400">CV. Tirta Mahardika Utama</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-2 text-sm text-gray-300 list-disc list-inside">
-                        <li>Mengkoordinasikan dengan tim programmer untuk mengidentifikasi dan memecahkan isu teknis yang muncul pada sistem SIMAKDA, SIMBAKDA, SIMBLUD, dan SIAPBOS.</li>
-                        <li>Menyusun alur aplikasi yang efisien, terintegrasi SIPD, dan mematuhi regulasi perundang-undangan berlaku.</li>
-                        <li>Menyiapkan, menyusun, dan mengorganisir data keuangan untuk keperluan pemeriksaan/audit oleh BPK.</li>
-                    </ul>
-                </div>
-
-                <!-- Job 2 -->
-                <div class="glass-card p-8 rounded-3xl space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <span class="px-3 py-1 rounded-full bg-gray-800 text-gray-300 border border-gray-700 text-xs font-bold">
-                                Jun 2014 - Jan 2024
-                            </span>
-                            <h3 class="text-2xl font-bold text-white mt-2">Akuntan Keuangan Pemda</h3>
-                            <p class="text-sm text-gray-400">Pemda PT. Surya Murfa Mahardika</p>
-                        </div>
-                    </div>
-                    <ul class="space-y-2 text-sm text-gray-300 list-disc list-inside">
-                        <li>Berkolaborasi dengan tim software developer untuk memastikan pemahaman mendalam proses akuntansi terintegrasi sempurna ke dalam sistem SIMAKDA & SIMBAKDA.</li>
-                        <li>Bertanggung jawab atas pemeliharaan dan analisis catatan keuangan daerah untuk menjamin akurasi dan kepatuhan standar akuntansi publik.</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
-                <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider">
-                    Kontak
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Hubungi Saya</h2>
-                <p class="text-gray-400 text-sm">Siap berkontribusi dalam projek pengolahan data, optimasi database MySQL, dan pengembangan aplikasi pemerintah daerah.</p>
-            </div>
-
-            <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                <a href="https://wa.me/6281271488583" target="_blank" class="glass-card p-6 rounded-2xl text-center space-y-3 group">
-                    <div class="w-12 h-12 rounded-xl bg-green-500/10 text-green-400 flex items-center justify-center text-2xl mx-auto group-hover:scale-110 transition-transform">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <h4 class="font-bold text-white">WhatsApp</h4>
-                    <p class="text-xs text-brand-400 font-mono font-semibold">+62 812-7148-8583</p>
-                </a>
-
-                <a href="mailto:yusuppermana52@gmail.com" class="glass-card p-6 rounded-2xl text-center space-y-3 group">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl mx-auto group-hover:scale-110 transition-transform">
-                        <i class="far fa-envelope"></i>
-                    </div>
-                    <h4 class="font-bold text-white">Email</h4>
-                    <p class="text-xs text-brand-400 font-mono font-semibold">yusuppermana52@gmail.com</p>
-                </a>
-
-                <div class="glass-card p-6 rounded-2xl text-center space-y-3">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl mx-auto">
-                        <i class="fas fa-location-dot"></i>
-                    </div>
-                    <h4 class="font-bold text-white">Lokasi</h4>
-                    <p class="text-xs text-gray-400">Dramaga, Kab. Bogor, Jawa Barat</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="py-8 bg-brand-dark border-t border-brand-border text-center text-xs text-gray-500">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 Muhamad Yusup Permana. All rights reserved.</p>
-            <p class="font-mono text-brand-400">Designed for GitHub Profile & Pages</p>
-        </div>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; <span id="year-now">2026</span> Muhamad Yusup Permana</span>
+        <span>GitHub Pages · <a href="https://yusuppermana.github.io/yusuppermana/" style="color:var(--accent-primary);">yusuppermana.github.io/yusuppermana</a></span>
+      </div>
     </footer>
+  </div>
 
-    <script>
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+  <!-- =====================================================================
+       ON-SCREEN A4 CV PRINT PREVIEW TOOLBAR (2 VERSIONS)
+       ===================================================================== -->
+  <div class="print-preview-bar" role="region" aria-label="Kontrol Mode Cetak CV">
+    <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+      <span style="font-weight:800; font-size:0.95rem;" data-i18n="previewHeading">Mode Cetak CV (A4)</span>
+      <div class="cv-version-switch" role="group" aria-label="Pilih Versi Tampilan CV">
+        <button type="button" class="cv-ver-btn active" data-cv-pick="classic" data-i18n="cvVerClassicBtn">Versi 1: Klasik Sidebar (1 Hal)</button>
+        <button type="button" class="cv-ver-btn" data-cv-pick="ats" data-i18n="cvVerAtsBtn">Versi 2: Eksekutif ATS (2 Hal)</button>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+      <button type="button" class="btn btn-secondary" id="preview-lang-btn" style="background:#1e293b; color:#f8fafc; border-color:rgba(255,255,255,0.16);">Bahasa: ID</button>
+      <button type="button" class="btn btn-primary" id="preview-print-trigger" data-i18n="btnPrintNow">Cetak / Simpan PDF</button>
+      <button type="button" class="btn btn-secondary" id="close-cv-preview" style="background:#1e293b; color:#f8fafc; border-color:rgba(255,255,255,0.16);" data-i18n="btnClosePreview">Tutup</button>
+    </div>
+  </div>
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    </script>
+  <!-- =====================================================================
+       DEDICATED PRINTABLE CV DOCUMENT (V1 CLASSIC + V2 EXECUTIVE ATS)
+       ===================================================================== -->
+  <section class="cv-print-sheet" id="cv-print-sheet" aria-label="Curriculum Vitae Siap Cetak">
+    <!-- VERSION 1: CLASSIC 2-COLUMN TEAL SIDEBAR (1 PAGE A4) -->
+    <div class="cv-v1">
+      <div class="cv-doc">
+        <aside class="cv-sidebar">
+          <div class="cv-badge-initials" aria-hidden="true">MYP</div>
+
+          <div class="cv-side-block">
+            <h3 data-i18n="cvContact">Kontak</h3>
+            <div class="cv-contact-list">
+              <div><strong>Telp / WA:</strong> +6281271488583</div>
+              <div><strong>Email:</strong> yusuppermana52@gmail.com</div>
+              <div><strong>GitHub:</strong> github.com/yusuppermana</div>
+              <div><strong>Web:</strong> yusuppermana.github.io/yusuppermana</div>
+              <div><strong>Alamat:</strong> Kp. Bojongsari, RT 004 RW 001, Desa Neglasari, Kec. Dramaga, Kab. Bogor (16680), Jawa Barat</div>
+            </div>
+          </div>
+
+          <div class="cv-side-block">
+            <h3 data-i18n="cvSkills">Kemampuan</h3>
+            <ul class="cv-side-list">
+              <li>MySQL</li>
+              <li>Query Optimization</li>
+              <li>Data Processing</li>
+              <li>Reporting System</li>
+              <li data-i18n="cvSkillPub">Akuntansi Publik</li>
+              <li>Audit Support (BPK)</li>
+            </ul>
+          </div>
+
+          <div class="cv-side-block">
+            <h3 data-i18n="cvTools">Tools</h3>
+            <ul class="cv-side-list">
+              <li>MySQL &amp; SQLyog</li>
+              <li>HTML, CSS</li>
+              <li>PHP / CodeIgniter</li>
+              <li>Microsoft Excel</li>
+            </ul>
+          </div>
+
+          <div class="cv-side-block">
+            <h3 data-i18n="cvLanguages">Bahasa</h3>
+            <ul class="cv-side-list">
+              <li data-i18n="langId">Bahasa Indonesia: Fasih</li>
+              <li data-i18n="langEn">Bahasa Inggris: Dasar</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="cv-main">
+          <header class="cv-header">
+            <h1>Muhamad Yusup Permana</h1>
+            <div class="cv-tagline" data-i18n="cvTagline">Spesialis IT · Optimasi Query MySQL · Analis Sistem Sektor Publik</div>
+          </header>
+
+          <section class="cv-section">
+            <h2 data-i18n="cvProfile">Profil</h2>
+            <p class="cv-summary" data-i18n="cvProfileText">
+              Profesional di bidang Teknologi Informasi dengan spesialisasi dalam pengembangan aplikasi untuk pemerintah daerah (kabupaten/kota). Berpengalaman dalam pengolahan data menggunakan MySQL, termasuk penyusunan dan optimasi query untuk kebutuhan analisis dan pelaporan. Didukung dengan pemahaman akuntansi sektor publik serta pengalaman berinteraksi langsung dengan auditor dalam proses pemeriksaan data, menjadikan saya mampu menjembatani kebutuhan teknis dan administratif secara efektif.
+            </p>
+          </section>
+
+          <section class="cv-section">
+            <h2 data-i18n="cvExperience">Pengalaman Kerja</h2>
+
+            <div class="cv-exp-item">
+              <div class="cv-exp-title">
+                <strong>Supervisor 2 — CV. Tirta Mahardika Utama</strong>
+                <span data-i18n="exp1Period">04 September 2021 – 11 Juni 2026</span>
+              </div>
+              <ul class="cv-exp-bullets">
+                <li data-i18n="exp1B1">Mengkoordinasikan dengan tim programmer untuk mengidentifikasi dan menyelesaikan masalah yang muncul dalam aplikasi.</li>
+                <li data-i18n="exp1B2">Menyusun alur aplikasi yang efisien dan sesuai dengan peraturan yang berlaku.</li>
+                <li data-i18n="exp1B3">Menyiapkan dan mengorganisir data yang diperlukan untuk audit oleh Badan Pemeriksa Keuangan (BPK).</li>
+              </ul>
+            </div>
+
+            <div class="cv-exp-item">
+              <div class="cv-exp-title">
+                <strong data-i18n="cvExp2Title">Akuntan Keuangan — Pemda PT. Murfa Surya Mahardhika</strong>
+                <span data-i18n="exp2Period">Juni 2014 – September 2020</span>
+              </div>
+              <ul class="cv-exp-bullets">
+                <li data-i18n="exp2B1">Berkolaborasi dengan tim pengembang untuk memastikan pemahaman mendalam mengenai proses akuntansi, sehingga dapat diintegrasikan ke dalam perangkat lunak aplikasi secara efektif.</li>
+                <li data-i18n="exp2B2">Bertanggung jawab atas pemeliharaan dan analisis catatan keuangan untuk memastikan akurasi dan kepatuhan terhadap standar akuntansi yang berlaku.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h2 data-i18n="cvProjects">Projek Sistem Pemerintah Daerah</h2>
+            <table class="cv-projects-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;" data-i18n="cvTblSys">Sistem</th>
+                  <th style="width:48%;" data-i18n="cvTblDesc">Deskripsi</th>
+                  <th style="width:28%;" data-i18n="cvTblRegion">Daerah</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SIMAKDA</strong></td>
+                  <td data-i18n="cvProj1">Sistem Informasi Manajemen Anggaran &amp; Akuntansi Keuangan Daerah</td>
+                  <td>Kab. Jeneponto, Sinjai, Enrekang</td>
+                </tr>
+                <tr>
+                  <td><strong>SIMBAKDA</strong></td>
+                  <td data-i18n="cvProj2">Sistem Informasi Manajemen Barang, Aset dan Kekayaan Daerah</td>
+                  <td>Kab. Sinjai, Enrekang</td>
+                </tr>
+                <tr>
+                  <td><strong>SIMBLUD RSUD</strong></td>
+                  <td data-i18n="cvProj3">Sistem Informasi Manajemen BLUD berbasis web terintegrasi Sistem Informasi Pemerintah Daerah</td>
+                  <td>Kab. Sinjai, Jeneponto</td>
+                </tr>
+                <tr>
+                  <td><strong>SIMBLUD PUSKESMAS</strong></td>
+                  <td data-i18n="cvProj4">Sistem Informasi Manajemen BLUD berbasis web terintegrasi Sistem Informasi Pemerintah Daerah</td>
+                  <td>Kab. Sinjai</td>
+                </tr>
+                <tr>
+                  <td><strong>SIAPBOS</strong></td>
+                  <td data-i18n="cvProj5">Sistem Informasi Administrasi Pengelolaan Dana BOS</td>
+                  <td>Kab. Sinjai</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="cv-section">
+            <h2 data-i18n="cvEducation">Pendidikan</h2>
+            <div class="cv-edu">
+              <strong>Universitas Ibn Khaldun Bogor</strong> — Diploma 3 Keuangan dan Perbankan (IPK: 3.19)
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- VERSION 2: EXECUTIVE ATS CLEAN WHITE (2 PAGES A4) -->
+    <div class="cv-v2">
+      <!-- PAGE 1 -->
+      <article class="cv-ats-page">
+        <div>
+          <header class="cv-ats-header">
+            <h1>MUHAMAD YUSUP PERMANA</h1>
+            <div class="cv-ats-meta">
+              <span data-i18n="atsDomicile">Domisili Kab. Bogor, Jawa Barat</span>
+              <span>yusuppermana52@gmail.com</span>
+              <span>+6281271488583</span>
+              <a href="https://yusuppermana.github.io/yusuppermana/">yusuppermana.github.io/yusuppermana/</a>
+            </div>
+          </header>
+
+          <section class="cv-ats-sec">
+            <h2 data-i18n="atsSummaryTitle">DESKRIPSI DIRI</h2>
+            <p class="cv-ats-summary" data-i18n="atsSummaryBody">
+              Spesialis Data Keuangan &amp; Ekosistem Sistem Informasi Manajemen Keuangan Daerah dengan pengalaman lebih dari 10 tahun dalam pengembangan, pengujian logika akuntansi, dan pengelolaan basis data relasional (MySQL) untuk sektor publik. Memiliki rekam jejak teruji dalam menangani dan mengimplementasikan suite aplikasi keuangan serta penatausahaan daerah, termasuk <strong>SIMAKDA, SIMBAKDA, SIAPBOS, dan SIMBLUD</strong>. Terampil dalam menjembatani tim pengembang perangkat lunak dengan regulasi keuangan daerah, mengoptimalkan query database, menyelesaikan selisih data antar-sistem, serta memimpin pendampingan teknis audit BPK.
+            </p>
+          </section>
+
+          <section class="cv-ats-sec">
+            <h2 data-i18n="atsSkillsTitle">KEAHLIAN SPESIFIK</h2>
+            <ul class="cv-ats-bullets">
+              <li data-i18n="atsSkill1"><strong>Pengelolaan Database &amp; SQL:</strong> MySQL Query Optimization, SQLyog, MS SQL Server, Troubleshooting Selisih Data, Data Extraction, Migration &amp; Reporting.</li>
+              <li data-i18n="atsSkill2"><strong>Ekosistem Aplikasi Daerah &amp; BLUD:</strong> SIMAKDA (Akuntansi Keuangan Daerah), SIMBAKDA (Barang/Aset Daerah), SIAPBOS (Penatausahaan BOS), SIMBLUD (Manajemen Keuangan BLUD).</li>
+              <li data-i18n="atsSkill3"><strong>Sistem &amp; Logika Akuntansi:</strong> Akuntansi Keuangan Daerah (APBD), Akuntansi BLUD, Penatausahaan BOS, Rekonsiliasi Aset &amp; Laporan Keuangan, Verifikasi Jurnal &amp; Saldo.</li>
+              <li data-i18n="atsSkill4"><strong>Teknologi Web &amp; Pemrograman:</strong> PHP, HTML, CSS, Pemahaman Arsitektur &amp; Alur Sistem Web/CodeIgniter.</li>
+              <li data-i18n="atsSkill5"><strong>Audit &amp; Manajemen Kepatuhan:</strong> Pendampingan Audit BPK, Verifikasi &amp; Validasi Input Data, Compliance Check Regulasi Keuangan Daerah &amp; BLUD.</li>
+              <li data-i18n="atsSkill6"><strong>Manajemen Tim &amp; Alat:</strong> Supervisi Tim Software Developer, Bimbingan Teknis &amp; Pelatihan Operator/Bendahara/Pengurus Barang, MS Excel (Pencocokan Data), MS Office.</li>
+            </ul>
+          </section>
+
+          <section class="cv-ats-sec" style="margin-bottom:0;">
+            <h2 data-i18n="atsExpTitle">PENGALAMAN KERJA</h2>
+
+            <div class="cv-ats-job">
+              <div class="cv-ats-job-head">
+                <div><strong>CV. Tirta Mahardika Utama</strong> — <span class="job-role" data-i18n="atsJob1Role">Supervisor 2 / Implementation &amp; System Supervisor</span></div>
+                <span class="job-date" data-i18n="atsJob1Date">04 September 2021 – Juni 2026</span>
+              </div>
+              <ul class="cv-ats-bullets">
+                <li data-i18n="atsJob1B1">Memimpin supervisi implementasi dan operasional suite aplikasi daerah mencakup <strong>SIMAKDA, SIMBAKDA, SIAPBOS, dan SIMBLUD</strong> agar berjalan optimal dan sesuai regulasi terbaru.</li>
+                <li data-i18n="atsJob1B2">Mengkoordinasikan tim programmer dalam mengidentifikasi kendala teknis, memperbaiki bug logika sistem akuntansi, aset, dan BLUD, serta mengoptimalkan query database MySQL.</li>
+                <li data-i18n="atsJob1B3">Memberikan bimbingan teknis dan pendampingan bagi operator Pemda, pengurus barang, pengelola BLUD, serta bendahara sekolah.</li>
+                <li data-i18n="atsJob1B4">Mengorganisir, mengekstrak, dan menyajikan data keuangan serta aset dari seluruh aplikasi untuk mendukung kelancaran dan transparansi proses pemeriksaan audit BPK.</li>
+              </ul>
+            </div>
+
+            <div class="cv-ats-job">
+              <div class="cv-ats-job-head">
+                <div><strong>PT. Murfa Surya Mahardhika</strong> — <span class="job-role" data-i18n="atsJob2Role">Akuntan Keuangan &amp; Spesialis Logika Sistem SIMAKDA</span></div>
+                <span class="job-date" data-i18n="atsJob2Date">Juni 2014 – September 2020</span>
+              </div>
+              <ul class="cv-ats-bullets">
+                <li data-i18n="atsJob2B1">Fokus menangani dan mengelola pengimplementasian aplikasi <strong>SIMAKDA</strong> (Sistem Informasi Manajemen Akuntansi Keuangan Daerah).</li>
+                <li data-i18n="atsJob2B2">Berkolaborasi langsung dengan tim software developer dalam memetakan alur akuntansi APBD dan aturan keuangan daerah ke dalam struktur database serta logika sistem SIMAKDA.</li>
+                <li data-i18n="atsJob2B3">Menganalisis dan menginvestigasi query database MySQL/SQLyog untuk melacak serta mengoreksi selisih data anggaran, jurnal transaksi, maupun laporan keuangan daerah.</li>
+                <li data-i18n="atsJob2B4">Menyusun modul panduan dan memberikan bimbingan teknis serta pelatihan kepada operator Pemda dalam mengoperasikan aplikasi SIMAKDA.</li>
+                <li data-i18n="atsJob2B5">Melakukan pemeliharaan dan validasi data secara berkala guna menjamin integritas data keuangan pada sistem SIMAKDA.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <footer class="cv-ats-page-footer">
+          <span>CV Muhamad Yusup Permana</span>
+          <span data-i18n="atsPage1">Halaman 1 dari 2</span>
+        </footer>
+      </article>
+
+      <!-- PAGE 2 -->
+      <article class="cv-ats-page">
+        <div>
+          <section class="cv-ats-sec">
+            <h2 data-i18n="atsPortfolioTitle">PORTFOLIO &amp; EKOSISTEM APLIKASI</h2>
+
+            <div class="cv-ats-app-item">
+              <strong data-i18n="atsApp1Title">SIMAKDA (Sistem Informasi Manajemen Akuntansi Keuangan Daerah) — Kab. Jeneponto, Sinjai &amp; Enrekang:</strong>
+              <span data-i18n="atsApp1Body">Pengembangan, pengujian logika transaksi akuntansi APBD, pemetaan database, konsolidasi laporan keuangan daerah, dan penanganan kendala sistem (PT. Murfa Surya Mahardhika &amp; CV. Tirta Mahardika Utama).</span>
+            </div>
+
+            <div class="cv-ats-app-item">
+              <strong data-i18n="atsApp2Title">SIMBAKDA (Sistem Informasi Manajemen Barang, Aset &amp; Kekayaan Daerah) — Kab. Sinjai &amp; Enrekang:</strong>
+              <span data-i18n="atsApp2Body">Pengelolaan sistem penatausahaan aset/barang milik daerah, pelacakan inventarisasi, penyusutan aset, serta rekonsiliasi data barang dengan laporan keuangan daerah (CV. Tirta Mahardika Utama).</span>
+            </div>
+
+            <div class="cv-ats-app-item">
+              <strong data-i18n="atsApp3Title">SIAPBOS (Sistem Informasi Administrasi Pengelolaan Dana BOS) — Kab. Sinjai:</strong>
+              <span data-i18n="atsApp3Body">Pengelolaan dan pengawasan sistem akuntansi khusus entitas pendidikan/sekolah, pencatatan transaksi penerimaan/pengeluaran dana BOS, serta rekapitulasi laporan pertanggungjawaban (CV. Tirta Mahardika Utama).</span>
+            </div>
+
+            <div class="cv-ats-app-item">
+              <strong data-i18n="atsApp4Title">SIMBLUD RSUD &amp; PUSKESMAS (Sistem Informasi Manajemen BLUD Terintegrasi Sistem Informasi Pemerintah Daerah) — Kab. Sinjai &amp; Jeneponto:</strong>
+              <span data-i18n="atsApp4Body">Penerapan dan pengujian sistem akuntansi fleksibilitas keuangan BLUD berbasis web untuk Puskesmas (Kab. Sinjai) dan RSUD (Kab. Sinjai &amp; Jeneponto), mencakup tata kelola anggaran pendapatan, belanja, dan pelaporan khusus BLUD (CV. Tirta Mahardika Utama).</span>
+            </div>
+          </section>
+
+          <section class="cv-ats-sec">
+            <h2 data-i18n="atsEduTitle">PENDIDIKAN</h2>
+            <div class="cv-ats-edu-row">
+              <div><strong>Universitas Ibn Khaldun Bogor</strong> — Diploma 3 (D3) Keuangan dan Perbankan</div>
+              <strong style="color:#0f172a;" data-i18n="atsGpa">IPK: 3.19 (Sangat Memuaskan)</strong>
+            </div>
+          </section>
+
+          <section class="cv-ats-sec" style="margin-bottom:0;">
+            <h2 data-i18n="atsExtraTitle">INFORMASI TAMBAHAN</h2>
+            <div class="cv-ats-info-box">
+              <div data-i18n="atsExtra1"><strong>Pencapaian Utama:</strong> Sukses mendampingi dan menyiapkan data sistem untuk seluruh aplikasi keuangan dan aset daerah (SIMAKDA, SIMBAKDA, SIAPBOS, SIMBLUD) dalam beberapa periode pemeriksaan audit BPK dengan akurasi tinggi.</div>
+              <div data-i18n="atsExtra2"><strong>Penguasaan Tools &amp; Aplikasi:</strong> SQLyog, MySQL, MS SQL Server, MS Excel, PHP/CodeIgniter, HTML, CSS, Suite SIMAKDA, SIMBAKDA, SIAPBOS, SIMBLUD.</div>
+              <div data-i18n="atsExtra3"><strong>Kemampuan Bahasa:</strong> Bahasa Indonesia (Fasih/Native), Bahasa Inggris (Dasar Pasif).</div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="cv-ats-page-footer">
+          <span>CV Muhamad Yusup Permana</span>
+          <span data-i18n="atsPage2">Halaman 2 dari 2</span>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="project-code" id="modal-code">SIMAKDA</span>
+          <h3 id="modal-title" style="font-size:1.35rem; font-weight:800; margin-top:0.5rem;">Judul Projek</h3>
+          <p id="modal-subtitle" style="font-size:0.86rem; color:var(--accent-primary); font-weight:600;"></p>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Tutup Detail Projek">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <h4 data-i18n="modalOverview">Ringkasan Sistem</h4>
+        <p id="modal-desc" style="font-size:0.92rem; color:var(--text-secondary);"></p>
+      </div>
+
+      <div class="modal-section">
+        <h4 data-i18n="modalScope">Kontribusi &amp; Cakupan Teknis</h4>
+        <ul class="modal-list" id="modal-highlights"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4 data-i18n="modalRegions">Wilayah Implementasi</h4>
+        <div class="region-tags" id="modal-regions"></div>
+      </div>
+
+      <div class="modal-section" style="margin-bottom:0;">
+        <h4>Tech Stack &amp; Domain</h4>
+        <div class="region-tags" id="modal-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

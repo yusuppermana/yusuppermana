@@ -6,7 +6,7 @@
   <br/>
 
   <!-- RESPONSIVE TYPING SVG -->
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=16&pause=1000&color=10B981&center=true&vCenter=true&width=500&height=40&lines=%E2%9A%A1+Analis+Projek+SIMAKDA%2C+SIMBAKDA%2C+SIMBLUD%2C+SIAPBOS;%F0%9F%8F%9B%EF%B8%8F+Kabupaten+Sinjai%2C+Jeneponto+%26+Enrekang;%F0%9F%97%84%EF%B8%8F+Expert+Database+MySQL+%26+Query+Optimization;%F0%9F%93%8A+Integrasi+SIPD%2C+Akuntansi+Pemda+%26+Audit+BPK" width="100%" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=16&pause=1000&color=10B981&center=true&vCenter=true&width=500&height=40&lines=%E2%9A%A1+Analis+Projek+SIMAKDA%2C+SIMBAKDA%2C+SIMBLUD%2C+SIAPBOS;%F0%9F%8F%9B%EF%B8%8F+Kabupaten+Sinjai%2C+Jeneponto+%26+Enrekang;%F0%9F%97%84%EF%B8%8F+Expert+Database+MySQL+%26+Query+Optimization;%F0%9F%93%8A+Sistem+Informasi+Pemda+%26+Audit+BPK" width="100%" alt="Typing SVG" />
 
   <br/><br/>
 
@@ -41,7 +41,7 @@
       <ul>
         <li>🏛️ <b>Pengalaman Projek Pemda</b>: Menguasai alur SIMAKDA, SIMBAKDA, SIMBLUD, SIAPBOS.</li>
         <li>⚡ <b>Query Optimization</b>: Menangani jutaan baris data transaksi keuangan Pemda dengan query yang cepat.</li>
-        <li>🔗 <b>Integrasi SIPD</b>: Menerjemahkan integrasi data BLUD ke Sistem Informasi Pemerintah Daerah.</li>
+        <li>🔗 <b>Integrasi Sistem Pemda</b>: Menerjemahkan alur data BLUD ke Sistem Informasi Pemerintah Daerah.</li>
         <li>🛡️ <b>Audit BPK Readiness</b>: Pengalaman berinteraksi langsung dengan auditor Badan Pemeriksa Keuangan.</li>
       </ul>
     </td>
@@ -58,8 +58,8 @@
 | :--- | :--- | :--- |
 | **📊 SIMAKDA** | **Sistem Informasi Manajemen Anggaran & Akuntansi Keuangan Daerah**<br/><i>Pengelolaan anggaran, penatausahaan keuangan, dan penyusunan laporan keuangan daerah.</i> | ![Sinjai](https://img.shields.io/badge/Kab._Sinjai-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) ![Jeneponto](https://img.shields.io/badge/Kab._Jeneponto-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) ![Enrekang](https://img.shields.io/badge/Kab._Enrekang-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) |
 | **📦 SIMBAKDA** | **Sistem Informasi Manajemen Barang, Aset dan Kekayaan Daerah**<br/><i>Manajemen inventarisasi barang daerah, pencatatan aset tetap, serta rekonsiliasi data aset untuk audit BPK.</i> | ![Sinjai](https://img.shields.io/badge/Kab._Sinjai-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) ![Enrekang](https://img.shields.io/badge/Kab._Enrekang-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) |
-| **🏥 SIMBLUD RSUD** | **Sistem Informasi Manajemen BLUD berbasis Web (Integrasi SIPD)**<br/><i>Pengelolaan operasional keuangan & pelayanan RSUD yang terintegrasi dengan Sistem Informasi Pemerintah Daerah.</i> | ![Sinjai](https://img.shields.io/badge/Kab._Sinjai-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) ![Jeneponto](https://img.shields.io/badge/Kab._Jeneponto-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) |
-| **🩺 SIMBLUD PUSKESMAS** | **Sistem Informasi Manajemen BLUD Web Puskesmas (Integrasi SIPD)**<br/><i>Sistem akuntansi & keuangan BLUD untuk Fasilitas Kesehatan Tingkat Pertama (FKTP / Puskesmas).</i> | ![Sinjai](https://img.shields.io/badge/Kab._Sinjai-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) |
+| **🏥 SIMBLUD RSUD** | **Sistem Informasi Manajemen BLUD berbasis Web**<br/><i>Pengelolaan operasional keuangan & pelayanan RSUD yang terintegrasi dengan Sistem Informasi Pemerintah Daerah.</i> | ![Sinjai](https://img.shields.io/badge/Kab._Sinjai-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) ![Jeneponto](https://img.shields.io/badge/Kab._Jeneponto-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) |
+| **🩺 SIMBLUD PUSKESMAS** | **Sistem Informasi Manajemen BLUD berbasis Web Puskesmas**<br/><i>Sistem akuntansi & keuangan BLUD untuk Fasilitas Kesehatan Tingkat Pertama (FKTP / Puskesmas) yang terintegrasi dengan Sistem Informasi Pemerintah Daerah.</i> | ![Sinjai](https://img.shields.io/badge/Kab._Sinjai-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) |
 | **🏫 SIAPBOS** | **Sistem Informasi Administrasi Pengelolaan Dana BOS**<br/><i>Pengelolaan administrasi, perencanaan, dan pertanggungjawaban dana Bantuan Operasional Sekolah (BOS) daerah.</i> | ![Sinjai](https://img.shields.io/badge/Kab._Sinjai-0F172A?style=flat-square&logo=google-maps&logoColor=10B981) |
 
 </div>
@@ -82,11 +82,11 @@
 ### 💼 Rekam Jejak Karir & Kontribusi
 
 <details open>
-<summary><b>1. Supervisor 2 — CV. Tirta Mahardika Utama (Jan 2024 - Jun 2026)</b></summary>
+<summary><b>1. Supervisor 2 — CV. Tirta Mahardika Utama (04 Sep 2021 - Jun 2026)</b></summary>
 <br/>
 
 - 🛠️ **Problem Solving & Bug Resolution**: Berkoordinasi aktif dengan tim pengembang software untuk mengidentifikasi, mendiagnosis, dan menyelesaikan bug pada sistem SIMAKDA, SIMBAKDA, SIMBLUD, dan SIAPBOS.
-- 📐 **Flow & Regulation Alignment**: Menyusun arsitektur alur aplikasi yang terintegrasi dengan SIPD di Kabupaten Sinjai, Jeneponto, dan Enrekang.
+- 📐 **Flow & Regulation Alignment**: Menyusun arsitektur alur aplikasi yang terintegrasi dengan Sistem Informasi Pemerintah Daerah di Kabupaten Sinjai, Jeneponto, dan Enrekang.
 - 🔍 **BPK Audit Defense**: Menyusun dataset, rekonsiliasi data aset dan keuangan secara akurat untuk pemeriksaan Badan Pemeriksa Keuangan (BPK).
 
 </details>
@@ -94,7 +94,7 @@
 <br/>
 
 <details open>
-<summary><b>2. Akuntan Keuangan Pemda — PT. Surya Murfa Mahardika (Jun 2014 - Jan 2024)</b></summary>
+<summary><b>2. Akuntan Keuangan Pemda — PT. Murfa Surya Mahardhika (Jun 2014 - Sep 2020)</b></summary>
 <br/>
 
 - 🔗 **Bridge Technical & Accounting**: Menjadi jembatan antara tim programmer dan manajemen dalam mengintegrasikan logika akuntansi pemerintah ke modul aplikasi SIMAKDA dan SIMBAKDA.
